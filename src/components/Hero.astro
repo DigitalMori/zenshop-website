@@ -1,0 +1,43 @@
+---
+import BackofficeMockup from './BackofficeMockup.astro';
+import { site, url } from '../data/site';
+
+const facts = ['Self-hosted', 'FastAPI + Python', `${site.license} licensed`, 'Plugin-ready'];
+---
+
+<section class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <span class="eyebrow">Open-source e-commerce</span>
+      <h1>Run your shop. <em>Online and in store.</em></h1>
+      <p class="lead">
+        ZenShop brings catalog, checkout, point of sale, invoicing, translations and
+        a visual storefront builder together in one platform you host and own.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('#get-started')}>
+          <i class="ti ti-rocket" aria-hidden="true"></i> Get started
+        </a>
+        <a class="btn btn-ghost" href={site.links.repo}>
+          <i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub
+        </a>
+      </div>
+      <ul class="facts">
+        {facts.map((f) => <li><i class="ti ti-check" aria-hidden="true"></i>{f}</li>)}
+      </ul>
+    </div>
+    <BackofficeMockup />
+  </div>
+</section>
+
+<style>
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
+  .grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+  h1 em { font-style: normal; color: var(--accent); display: block; }
+  .lead { font-size: clamp(1.05rem, 1vw + 0.8rem, 1.25rem); color: var(--muted); max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0; }
+  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+  .facts li { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .facts .ti { color: var(--accent); }
+</style>

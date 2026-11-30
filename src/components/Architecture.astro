@@ -1,0 +1,62 @@
+---
+import Section from './Section.astro';
+
+const layers = [
+  { name: 'Routes', text: 'HTTP endpoints, status codes and validation of the request shape.' },
+  { name: 'Controllers', text: 'Business rules and orchestration for each resource.' },
+  { name: 'Services', text: 'Focused, replaceable units: pricing, stock, invoicing, translation…' },
+  { name: 'Repositories', text: 'Persistence behind interfaces, on MySQL or SQLite via SQLAlchemy.' },
+];
+
+const pillars = [
+  { icon: 'stack-2', title: 'MVC with clear layers', text: 'Models, views, controllers and routes each have one job.' },
+  { icon: 'components', title: 'SOLID by rule', text: 'Small interfaces and injected dependencies keep features swappable.' },
+  { icon: 'api', title: 'Documented API', text: 'Every endpoint is described in OpenAPI, with Swagger UI and ReDoc built in.' },
+  { icon: 'test-pipe', title: 'Tested', text: 'A large automated test suite covers the flows end to end.' },
+];
+---
+
+<Section
+  id="architecture"
+  eyebrow="Under the hood"
+  title="Clean architecture you can read"
+  intro="ZenShop is built on FastAPI with a strict layered design, so adding a feature means adding code, not rewriting it."
+  tone="tinted"
+>
+  <div class="grid">
+    <ol class="layers">
+      {layers.map((l, i) => (
+        <li style={`--i:${i}`}>
+          <strong>{l.name}</strong>
+          <span class="muted">{l.text}</span>
+        </li>
+      ))}
+    </ol>
+    <ul class="pillars">
+      {pillars.map((p) => (
+        <li>
+          <i class={`ti ti-${p.icon}`} aria-hidden="true"></i>
+          <div><h3>{p.title}</h3><p class="muted">{p.text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .layers li {
+    display: grid; gap: 0.15rem; padding: 1rem 1.25rem;
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; margin-left: calc(var(--i) * 12px);
+  }
+  .layers .muted { font-size: 0.92rem; }
+  .pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .pillars li { display: flex; gap: 1rem; }
+  .pillars .ti { flex: none; font-size: 1.5rem; color: var(--accent); margin-top: 0.1rem; }
+  .pillars p { margin: 0; font-size: 0.95rem; }
+  h3 { margin-bottom: 0.2rem; }
+  @media (max-width: 520px) { .layers li { margin-left: 0; } }
+</style>

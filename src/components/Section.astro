@@ -1,0 +1,29 @@
+---
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  tone?: 'plain' | 'tinted';
+}
+
+const { id, eyebrow, title, intro, tone = 'plain' } = Astro.props;
+---
+
+<section id={id} class:list={['section', tone]}>
+  <div class="container">
+    <header class="head">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h2>{title}</h2>
+      {intro && <p class="muted intro">{intro}</p>}
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding: clamp(3rem, 6vw, 5.5rem) 0; scroll-margin-top: 64px; }
+  .tinted { background: var(--surface-2); }
+  .head { max-width: 680px; margin-bottom: 2.5rem; }
+  .intro { font-size: 1.1rem; }
+</style>

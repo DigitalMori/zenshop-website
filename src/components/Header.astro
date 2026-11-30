@@ -1,0 +1,55 @@
+---
+import { site, url } from '../data/site';
+
+const nav = [
+  { label: 'Features', href: url('features/') },
+  { label: 'Architecture', href: url('#architecture') },
+  { label: 'Get started', href: url('#get-started') },
+];
+---
+
+<header class="header">
+  <div class="container bar">
+    <a class="brand" href={url()} aria-label={`${site.name} home`}>
+      <i class="ti ti-building-store" aria-hidden="true"></i>
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => <li class="nav-item"><a href={item.href}>{item.label}</a></li>)}
+        <li>
+          <a class="github" href={site.links.repo} aria-label="ZenShop on GitHub">
+            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            <span class="github-label">GitHub</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-weight: 600; font-size: 1.25rem;
+    color: var(--text); text-decoration: none;
+  }
+  .brand .ti { color: var(--accent); font-size: 1.5rem; }
+  ul { display: flex; align-items: center; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  nav a:hover { color: var(--text); }
+  .github { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text); }
+  .github .ti { font-size: 1.25rem; }
+  @media (max-width: 640px) {
+    .nav-item:not(:first-child), .github-label { display: none; }
+  }
+</style>

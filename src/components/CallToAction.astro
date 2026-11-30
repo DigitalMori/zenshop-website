@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="cta">
+  <div class="container">
+    <div class="box">
+      <h2>Your store, your code, your data.</h2>
+      <p>ZenShop is free software. Star it, try it, or help build it.</p>
+      <div class="actions">
+        <a class="btn btn-light" href={site.links.repo}>
+          <i class="ti ti-brand-github" aria-hidden="true"></i> Star on GitHub
+        </a>
+        <a class="btn btn-outline" href={site.links.contributing}>Contribute</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding: clamp(3rem, 6vw, 5rem) 0 0; }
+  .box {
+    background: var(--accent); color: var(--on-accent); border-radius: calc(var(--radius) * 1.5);
+    padding: clamp(2rem, 5vw, 3.5rem); text-align: center;
+  }
+  p { opacity: 0.9; font-size: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+  .btn-light { background: var(--on-accent); color: var(--accent); }
+  .btn-light:hover { color: var(--accent-strong); opacity: 0.92; }
+  .btn-outline { border-color: currentColor; color: var(--on-accent); }
+  .btn-outline:hover { color: var(--on-accent); background: rgb(255 255 255 / 0.1); }
+</style>

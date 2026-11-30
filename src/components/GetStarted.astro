@@ -1,0 +1,46 @@
+---
+import Section from './Section.astro';
+import { site } from '../data/site';
+
+const commands = `git clone ${site.links.repo}.git
+cd ZenShop
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # set DB_TYPE="sqlite" for a quick start
+uvicorn app.main:app --reload --port 8000`;
+
+const notes = [
+  'Python 3.10 or later (3.11 or 3.12 recommended).',
+  'MySQL via the bundled Docker Compose file, or SQLite with no extra services.',
+  'The schema is created on first start; create your administrator with python manage.py createsuperuser.',
+  'Open http://localhost:8000 for the store and /docs for the API.',
+];
+---
+
+<Section
+  id="get-started"
+  eyebrow="Get started"
+  title="Up and running in minutes"
+  intro="Clone the repository, install the dependencies and start the server."
+  tone="tinted"
+>
+  <div class="grid">
+    <pre class="code" aria-label="Installation commands"><code>{commands}</code></pre>
+    <ul class="notes">
+      {notes.map((n) => <li><i class="ti ti-circle-check" aria-hidden="true"></i><span>{n}</span></li>)}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .code {
+    margin: 0; background: var(--code-bg); color: var(--code-text);
+    border-radius: var(--radius); padding: 1.25rem 1.5rem; overflow-x: auto;
+    font-size: 0.875rem; line-height: 1.7;
+  }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .notes li { display: flex; gap: 0.6rem; }
+  .notes .ti { color: var(--accent); font-size: 1.2rem; flex: none; margin-top: 0.15rem; }
+</style>

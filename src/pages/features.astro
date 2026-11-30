@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import FeatureDetail from '../components/FeatureDetail.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { featureGroups } from '../data/features';
+---
+
+<Base title="Features" description="A complete tour of ZenShop features: catalog, checkout, point of sale, invoicing, security, content, translations, AI, plugins and operations.">
+  <div class="container">
+    <header class="intro">
+      <span class="eyebrow">Features</span>
+      <h1>A complete tour of ZenShop</h1>
+      <p class="muted lead">Every area of the platform, what it does and how it helps you run your shop.</p>
+      <nav aria-label="Feature areas">
+        <ul>
+          {featureGroups.map((g) => (
+            <li><a href={`#${g.id}`}><i class={`ti ti-${g.icon}`} aria-hidden="true"></i>{g.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    {featureGroups.map((group) => <FeatureDetail group={group} />)}
+  </div>
+  <CallToAction />
+</Base>
+
+<style>
+  .intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem; }
+  .lead { font-size: 1.15rem; max-width: 620px; }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  ul a {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.85rem;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+    color: var(--text); text-decoration: none; font-size: 0.9rem;
+  }
+  ul a:hover { border-color: var(--accent); color: var(--accent); }
+  ul .ti { color: var(--accent); }
+</style>
