@@ -15,6 +15,7 @@ export const site = {
     security: `${repo}/blob/main/SECURITY.md`,
     license: `${repo}/blob/main/LICENSE`,
     issues: `${repo}/issues`,
+    workshop: 'https://zenshop-workshop.digitalmori.dev',
   },
 };
 

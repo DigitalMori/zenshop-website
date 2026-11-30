@@ -30,7 +30,12 @@ and switches to ZenShop's light theme when the visitor's system prefers it.
 
 ## Deployment
 
-Every push to `main` builds the site and deploys it through `.github/workflows/deploy.yml`.
+The plugin count in the stats bar is read from the public
+[ZenShop Workshop](https://zenshop-workshop.digitalmori.dev) catalog (`/api/v1/catalog`) at build time,
+because the Workshop does not allow cross-origin reads from the browser. If the Workshop cannot be reached,
+the build still succeeds and the stat falls back to the number of bundled plugins.
+
+Every push to `main`, and a scheduled run every day at 05:17 UTC, builds the site and deploys it through `.github/workflows/deploy.yml`.
 
 ## License
 
