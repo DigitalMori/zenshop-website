@@ -9,7 +9,7 @@ const { group } = Astro.props;
 ---
 
 <article id={group.id} class="detail">
-  <header>
+  <header data-reveal>
     <span class="icon"><i class={`ti ti-${group.icon}`} aria-hidden="true"></i></span>
     <div>
       <h2>{group.title}</h2>
@@ -17,8 +17,8 @@ const { group } = Astro.props;
     </div>
   </header>
   <dl>
-    {group.items.map((item) => (
-      <div class="item">
+    {group.items.map((item, i) => (
+      <div class="item" data-reveal style={`--d:${i % 3}`}>
         <dt>{item.title}</dt>
         <dd class="muted">{item.text}</dd>
       </div>
@@ -27,7 +27,9 @@ const { group } = Astro.props;
 </article>
 
 <style>
-  .detail { padding: 2.5rem 0; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
+  .detail { padding: 2.5rem 0; border-top: 1px solid var(--border); scroll-margin-top: 130px; }
+  .detail:first-child { border-top: 0; }
+  @media (min-width: 1000px) { .detail { scroll-margin-top: 80px; } }
   header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
   h2 { font-size: clamp(1.4rem, 1.5vw + 1rem, 1.9rem); margin-bottom: 0.25rem; }
   header p { margin: 0; }
@@ -35,8 +37,9 @@ const { group } = Astro.props;
     flex: none; display: grid; place-items: center; width: 48px; height: 48px;
     border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); font-size: 1.5rem;
   }
-  dl { margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-  .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+  dl { margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; transition: border-color 0.2s, transform 0.2s; }
+  .item:hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-2px); }
   dt { font-weight: 600; margin-bottom: 0.25rem; }
   dd { margin: 0; font-size: 0.95rem; }
 </style>

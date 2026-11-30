@@ -26,15 +26,15 @@ const pillars = [
   <div class="grid">
     <ol class="layers">
       {layers.map((l, i) => (
-        <li style={`--i:${i}`}>
+        <li style={`--i:${i}; --d:${i}`} data-reveal>
           <strong>{l.name}</strong>
           <span class="muted">{l.text}</span>
         </li>
       ))}
     </ol>
     <ul class="pillars">
-      {pillars.map((p) => (
-        <li>
+      {pillars.map((p, i) => (
+        <li data-reveal style={`--d:${i + 1}`}>
           <i class={`ti ti-${p.icon}`} aria-hidden="true"></i>
           <div><h3>{p.title}</h3><p class="muted">{p.text}</p></div>
         </li>

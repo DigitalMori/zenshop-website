@@ -28,14 +28,27 @@ const nav = [
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('.header');
+  const sync = () => header?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', sync, { passive: true });
+  sync();
+</script>
+
 <style>
   .header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background 0.25s, border-color 0.25s, backdrop-filter 0.25s;
+  }
+  .header.scrolled {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--border);
   }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
   .brand { display: inline-flex; align-items: center; flex: none; }

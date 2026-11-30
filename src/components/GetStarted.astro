@@ -25,21 +25,57 @@ const notes = [
   tone="tinted"
 >
   <div class="grid">
-    <pre class="code" aria-label="Installation commands"><code>{commands}</code></pre>
+    <div class="terminal" data-reveal>
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="title">bash</span>
+        <button type="button" class="copy" data-copy={commands} aria-label="Copy the commands">
+          <i class="ti ti-copy" aria-hidden="true"></i><span>Copy</span>
+        </button>
+      </div>
+      <pre class="code" aria-label="Installation commands"><code>{commands.split('\n').map((line) => <span class="line"><span class="prompt">$</span>{line}</span>)}</code></pre>
+    </div>
     <ul class="notes">
-      {notes.map((n) => <li><i class="ti ti-circle-check" aria-hidden="true"></i><span>{n}</span></li>)}
+      {notes.map((n, i) => <li data-reveal style={`--d:${i + 1}`}><i class="ti ti-circle-check" aria-hidden="true"></i><span>{n}</span></li>)}
     </ul>
   </div>
 </Section>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.querySelector('span');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+      } catch {
+        if (label) label.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => { if (label) label.textContent = 'Copy'; }, 1800);
+    });
+  });
+</script>
+
 <style>
   .grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
-  .code {
-    margin: 0; background: var(--code-bg); color: var(--code-text);
-    border-radius: var(--radius); padding: 1.25rem 1.5rem; overflow-x: auto;
-    font-size: 0.875rem; line-height: 1.7;
+  .terminal {
+    background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow), 0 0 80px -40px var(--accent);
   }
+  .bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 0.18); }
+  .title { flex: 1; text-align: center; color: rgb(255 255 255 / 0.45); font-size: 0.78rem; }
+  .copy {
+    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 6px;
+    background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.1); color: var(--code-text);
+    font: inherit; font-size: 0.78rem; cursor: pointer;
+  }
+  .copy:hover { border-color: #32c6a5; color: #32c6a5; }
+  .code { margin: 0; color: var(--code-text); padding: 1.1rem 1.25rem 1.3rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.8; }
+  .line { display: block; }
+  .prompt { color: #32c6a5; margin-right: 0.75rem; user-select: none; }
   .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
   .notes li { display: flex; gap: 0.6rem; }
   .notes .ti { color: var(--accent-text); font-size: 1.2rem; flex: none; margin-top: 0.15rem; }

@@ -1,0 +1,55 @@
+---
+/** Auto-scrolling strip of the services ZenShop works with (static, wrapped list when motion is reduced). */
+import { integrations } from '../data/integrations';
+
+const half = Math.ceil(integrations.length / 2);
+const rows = [integrations.slice(0, half), integrations.slice(half)];
+---
+
+<section class="integrations" aria-labelledby="integrations-title">
+  <div class="container head" data-reveal>
+    <span class="eyebrow">Integrations</span>
+    <h2 id="integrations-title">Works with the tools you already use</h2>
+  </div>
+  {rows.map((row, r) => (
+    <div class:list={['marquee', { reverse: r === 1 }]} data-reveal style={`--d:${r + 1}`}>
+      <ul class="track">
+        {[...row, ...row].map((item, i) => (
+          <li aria-hidden={i >= row.length ? 'true' : undefined}>
+            <i class={`ti ti-${item.icon}`} aria-hidden="true"></i>{item.name}
+            {item.plugin && <span class="tag">plugin</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .integrations { padding: clamp(4rem, 8vw, 6rem) 0; overflow: clip; }
+  .head { text-align: center; margin-bottom: 2.5rem; }
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .marquee + .marquee { margin-top: 0.85rem; }
+  .track {
+    list-style: none; margin: 0; padding: 0; display: flex; gap: 0.85rem; width: max-content;
+    animation: slide 45s linear infinite;
+  }
+  .reverse .track { animation-direction: reverse; animation-duration: 55s; }
+  .marquee:hover .track { animation-play-state: paused; }
+  li {
+    display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+    padding: 0.75rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius);
+    background: var(--surface); font-weight: 500;
+  }
+  li .ti { font-size: 1.3rem; color: var(--accent-text); }
+  .tag { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.45rem; }
+  @keyframes slide { to { transform: translateX(calc(-50% - 0.425rem)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { mask-image: none; -webkit-mask-image: none; }
+    .track { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+    .track li[aria-hidden='true'] { display: none; }
+  }
+</style>

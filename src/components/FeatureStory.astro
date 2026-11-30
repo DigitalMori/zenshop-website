@@ -1,0 +1,143 @@
+---
+/**
+ * Scroll-driven tour of the feature areas: the steps scroll on the right while a sticky
+ * stage on the left shows the active area. On narrow screens each step shows its own details.
+ */
+import { featureGroups } from '../data/features';
+import { url } from '../data/site';
+
+const total = String(featureGroups.length).padStart(2, '0');
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section id="story" class="story">
+  <div class="container">
+    <header class="head" data-reveal>
+      <span class="eyebrow">Features</span>
+      <h2>Everything a modern shop needs</h2>
+      <p class="muted">Scroll through the platform, one area at a time.</p>
+    </header>
+
+    <div class="layout">
+      <div class="stage" aria-hidden="true">
+        <div class="frame">
+          {featureGroups.map((g, i) => (
+            <div class:list={['panel', { active: i === 0 }]} data-panel={i}>
+              <div class="panel-top">
+                <span class="icon"><i class={`ti ti-${g.icon}`}></i></span>
+                <span class="count">{pad(i)} <span>/ {total}</span></span>
+              </div>
+              <h3>{g.title}</h3>
+              <p class="summary">{g.summary}</p>
+              <ul class="chips">
+                {g.items.map((item, j) => <li style={`--j:${j}`}><i class="ti ti-check"></i>{item.title}</li>)}
+              </ul>
+            </div>
+          ))}
+          <div class="rail"><span class="rail-fill"></span></div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        {featureGroups.map((g, i) => (
+          <li class:list={['step', { active: i === 0 }]} data-step={i}>
+            <span class="num">{pad(i)}</span>
+            <h3><i class={`ti ti-${g.icon}`} aria-hidden="true"></i>{g.title}</h3>
+            <p class="muted">{g.summary}</p>
+            <ul class="chips inline">
+              {g.items.map((item) => <li><i class="ti ti-check" aria-hidden="true"></i>{item.title}</li>)}
+            </ul>
+            <a class="more" href={url(`features/#${g.id}`)}>Explore {g.title.toLowerCase()} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { padding: clamp(4rem, 8vw, 7rem) 0 2rem; scroll-margin-top: 64px; }
+  .head { max-width: 680px; margin-bottom: 3rem; }
+  .head p { font-size: 1.1rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .stage { display: none; }
+
+  .step { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .num { font-size: 0.8rem; font-weight: 650; color: var(--accent-text); letter-spacing: 0.08em; }
+  .step h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; margin: 0.35rem 0 0.5rem; }
+  .step h3 .ti { color: var(--accent-text); }
+  .more { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; text-decoration: none; margin-top: 0.75rem; }
+
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips li {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: 0.85rem;
+  }
+  .chips .ti { color: var(--accent-text); }
+
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; }
+    .stage { display: block; }
+    .frame {
+      position: sticky; top: calc(50vh - 230px); height: 460px;
+      border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 6px);
+      background:
+        radial-gradient(80% 60% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+        var(--surface);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .panel {
+      position: absolute; inset: 0; padding: 2.25rem; display: flex; flex-direction: column; gap: 1rem;
+      opacity: 0; transform: translateY(24px) scale(0.98); pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .panel.active { opacity: 1; transform: none; }
+    .panel-top { display: flex; justify-content: space-between; align-items: center; }
+    .panel .icon {
+      display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px;
+      background: var(--accent); color: var(--on-accent); font-size: 2rem;
+      box-shadow: 0 10px 40px -10px var(--accent);
+    }
+    .count { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .count span { color: var(--muted); font-size: 1rem; }
+    .panel h3 { font-size: 2rem; letter-spacing: -0.03em; margin: 0.5rem 0 0; }
+    .summary { color: var(--muted); font-size: 1.05rem; margin: 0 0 0.5rem; max-width: 460px; }
+    .panel .chips li {
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease; transition-delay: calc(0.1s + var(--j) * 45ms);
+    }
+    .panel.active .chips li { opacity: 1; transform: none; }
+    .rail { position: absolute; left: 2.25rem; right: 2.25rem; bottom: 1.5rem; height: 3px; border-radius: 3px; background: var(--border); }
+    .rail-fill {
+      display: block; height: 100%; border-radius: inherit; background: var(--accent);
+      width: calc((var(--active, 0) + 1) / var(--total, 1) * 100%); transition: width 0.45s ease;
+    }
+
+    .steps { gap: 0; }
+    .step {
+      min-height: 62vh; display: flex; flex-direction: column; justify-content: center;
+      border: 0; border-radius: 0; background: none; padding: 0 0 0 1.75rem; border-left: 2px solid var(--border);
+      opacity: 0.35; transition: opacity 0.35s ease, border-color 0.35s ease;
+    }
+    .step.active { opacity: 1; border-left-color: var(--accent); }
+    .step h3 { font-size: 1.75rem; }
+    .step .muted { font-size: 1.1rem; max-width: 420px; }
+    .chips.inline { display: none; }
+  }
+</style>
+
+<script>
+  import { observeActive } from '../scripts/scrollSpy';
+
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const frame = document.querySelector<HTMLElement>('.story .frame');
+  frame?.style.setProperty('--total', String(panels.length));
+
+  observeActive(steps, (index) => {
+    steps.forEach((s, i) => s.classList.toggle('active', i === index));
+    panels.forEach((p, i) => p.classList.toggle('active', i === index));
+    frame?.style.setProperty('--active', String(index));
+  });
+</script>

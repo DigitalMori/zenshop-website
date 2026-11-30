@@ -6,38 +6,111 @@ const facts = ['Self-hosted', 'FastAPI + Python', `${site.license} licensed`, 'P
 ---
 
 <section class="hero">
-  <div class="container grid">
-    <div class="copy">
-      <span class="eyebrow">Open-source e-commerce</span>
-      <h1>Run your shop. <em>Online and in store.</em></h1>
-      <p class="lead">
-        ZenShop brings catalog, checkout, point of sale, invoicing, translations and
-        a visual storefront builder together in one platform you host and own.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href={url('#get-started')}>
-          <i class="ti ti-rocket" aria-hidden="true"></i> Get started
-        </a>
-        <a class="btn btn-ghost" href={site.links.repo}>
-          <i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub
-        </a>
-      </div>
-      <ul class="facts">
-        {facts.map((f) => <li><i class="ti ti-check" aria-hidden="true"></i>{f}</li>)}
-      </ul>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container copy">
+    <a class="pill-badge" href={site.links.changelog} data-reveal>
+      <b>New</b> Zero-downtime self-updates <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </a>
+    <h1 data-reveal style="--d:1">
+      Run your shop.<br />
+      <span class="gradient-text">Online and in store.</span>
+    </h1>
+    <p class="lead" data-reveal style="--d:2">
+      ZenShop brings catalog, checkout, point of sale, invoicing, translations and a visual
+      storefront builder together in one open-source platform you host and own.
+    </p>
+    <div class="actions" data-reveal style="--d:3">
+      <a class="btn btn-primary" href={url('#get-started')}>
+        <i class="ti ti-rocket" aria-hidden="true"></i> Get started
+      </a>
+      <a class="btn btn-ghost" href={site.links.repo}>
+        <i class="ti ti-brand-github" aria-hidden="true"></i> View on GitHub
+      </a>
     </div>
-    <BackofficeMockup />
+    <ul class="facts" data-reveal style="--d:4">
+      {facts.map((f) => <li><i class="ti ti-check" aria-hidden="true"></i>{f}</li>)}
+    </ul>
   </div>
+
+  <div class="container stage-wrap">
+    <div class="stage">
+      <BackofficeMockup />
+      <div class="float f1" aria-hidden="true">
+        <i class="ti ti-circle-check"></i><span><strong>Order #1043</strong><small>Paid with Stripe</small></span>
+      </div>
+      <div class="float f2" aria-hidden="true">
+        <i class="ti ti-language"></i><span><strong>Translated</strong><small>IT · DE · FR · ES</small></span>
+      </div>
+      <div class="float f3" aria-hidden="true">
+        <i class="ti ti-file-invoice"></i><span><strong>E-invoice sent</strong><small>FatturaPA</small></span>
+      </div>
+    </div>
+  </div>
+
+  <a class="cue" href={url('#story')} aria-label="Scroll to the features">
+    <i class="ti ti-mouse" aria-hidden="true"></i>
+    <i class="ti ti-chevron-down chev" aria-hidden="true"></i>
+  </a>
 </section>
 
 <style>
-  .hero { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 6vw, 5rem); }
-  .grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
-  h1 em { font-style: normal; color: var(--accent-text); display: block; }
-  .lead { font-size: clamp(1.05rem, 1vw + 0.8rem, 1.25rem); color: var(--muted); max-width: 560px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0; }
-  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--muted); font-size: 0.95rem; }
+  .hero { position: relative; padding: clamp(3.5rem, 9vw, 7rem) 0 3rem; overflow: clip; }
+  .glow {
+    position: absolute; inset: -20% -10% auto; height: 900px; pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 50% 20%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
+      radial-gradient(30% 30% at 80% 45%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%);
+    filter: blur(10px);
+  }
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(60% 50% at 50% 25%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(60% 50% at 50% 25%, #000 30%, transparent 75%);
+  }
+  .copy { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 6vw + 1rem, 5rem); line-height: 1.04; margin: 1.5rem 0 1.25rem; letter-spacing: -0.035em; }
+  .lead { font-size: clamp(1.05rem, 0.8vw + 0.85rem, 1.3rem); color: var(--muted); max-width: 680px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0 1.5rem; }
+  .facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; color: var(--muted); font-size: 0.95rem; }
   .facts li { display: inline-flex; align-items: center; gap: 0.35rem; }
   .facts .ti { color: var(--accent-text); }
+
+  .stage-wrap { position: relative; margin-top: clamp(3rem, 6vw, 4.5rem); perspective: 1400px; }
+  .stage { position: relative; max-width: 980px; margin: 0 auto; transform-origin: 50% 0; }
+  @supports (animation-timeline: scroll()) {
+    .stage { animation: flatten linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
+  }
+  @keyframes flatten {
+    from { transform: rotateX(22deg) scale(0.92); }
+    to { transform: none; }
+  }
+
+  .float {
+    position: absolute; display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.65rem 0.9rem; border-radius: var(--radius);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    font-size: 0.82rem; animation: bob 6s ease-in-out infinite;
+  }
+  .float .ti { font-size: 1.3rem; color: var(--accent-text); }
+  .float span { display: grid; line-height: 1.3; }
+  .float small { color: var(--muted); }
+  .f1 { left: -4%; top: -5%; }
+  .f2 { right: -4%; top: 8%; animation-delay: -2s; }
+  .f3 { right: 6%; bottom: -6%; animation-delay: -4s; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  @media (max-width: 760px) { .float { display: none; } }
+
+  .cue {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+    width: max-content; margin: 3rem auto 0; color: var(--muted); font-size: 1.5rem; text-decoration: none;
+  }
+  .cue .chev { font-size: 1rem; animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(5px); opacity: 0.5; } }
 </style>

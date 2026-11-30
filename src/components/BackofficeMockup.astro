@@ -1,29 +1,38 @@
 ---
 /** Illustrative, non-interactive sketch of the ZenShop back office. */
+import { url } from '../data/site';
+
 const menu = [
   { icon: 'chart-bar', label: 'Dashboard', active: true },
   { icon: 'packages', label: 'Products' },
   { icon: 'receipt', label: 'Orders' },
   { icon: 'cash', label: 'Point of sale' },
   { icon: 'users', label: 'Customers' },
+  { icon: 'file-invoice', label: 'Invoices' },
   { icon: 'layout-dashboard', label: 'Storefront' },
+  { icon: 'puzzle', label: 'Plugins' },
 ];
 const stats = [
-  { label: 'Orders today', value: '48' },
-  { label: 'In-store sales', value: '17' },
-  { label: 'Languages', value: '4' },
+  { label: 'Revenue today', value: '€ 4,280', trend: '+12%' },
+  { label: 'Orders', value: '48', trend: '+8%' },
+  { label: 'In-store sales', value: '17', trend: '+3%' },
 ];
+const bars = [38, 52, 44, 66, 58, 80, 72, 90, 64, 84, 76, 96];
 const orders = [
-  { id: '#1042', channel: 'Online', status: 'Paid' },
-  { id: '#1041', channel: 'POS', status: 'Paid' },
-  { id: '#1040', channel: 'Online', status: 'Shipped' },
+  { id: '#1043', who: 'Giulia R.', channel: 'Online', status: 'Paid' },
+  { id: '#1042', who: 'Marco B.', channel: 'POS', status: 'Paid' },
+  { id: '#1041', who: 'Anna K.', channel: 'Online', status: 'Shipped' },
 ];
 ---
 
 <figure class="mock" aria-label="Illustration of the ZenShop back office">
-  <div class="chrome"><span></span><span></span><span></span></div>
+  <div class="chrome">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="address"><i class="ti ti-lock" aria-hidden="true"></i> shop.example.com/backoffice</span>
+  </div>
   <div class="body">
     <aside>
+      <img class="mark" src={url('favicon.png')} alt="" width="22" height="21" />
       {menu.map((m) => (
         <div class:list={['item', { active: m.active }]}>
           <i class={`ti ti-${m.icon}`} aria-hidden="true"></i><span>{m.label}</span>
@@ -32,12 +41,22 @@ const orders = [
     </aside>
     <div class="panel">
       <div class="stats">
-        {stats.map((s) => <div class="stat"><strong>{s.value}</strong><small>{s.label}</small></div>)}
+        {stats.map((s) => (
+          <div class="stat">
+            <small>{s.label}</small>
+            <strong>{s.value}</strong>
+            <em>{s.trend}</em>
+          </div>
+        ))}
+      </div>
+      <div class="chart">
+        <small>Sales, last 12 days</small>
+        <div class="bars">{bars.map((h, i) => <span style={`--h:${h}%; --i:${i}`}></span>)}</div>
       </div>
       <div class="table">
         {orders.map((o) => (
           <div class="row">
-            <span>{o.id}</span><span class="muted">{o.channel}</span><span class="pill">{o.status}</span>
+            <span>{o.id}</span><span class="who">{o.who}</span><span class="muted">{o.channel}</span><span class="pill">{o.status}</span>
           </div>
         ))}
       </div>
@@ -47,27 +66,52 @@ const orders = [
 
 <style>
   .mock {
-    margin: 0; background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; font-size: 0.85rem;
+    margin: 0; background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: calc(var(--radius) + 4px); overflow: hidden; font-size: 0.85rem; text-align: left;
+    box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.45), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
+      0 0 120px -30px color-mix(in srgb, var(--accent) 45%, transparent);
   }
-  .chrome { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
-  .chrome span { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
-  .body { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 280px; }
-  aside { border-right: 1px solid var(--border); padding: 10px 8px; display: grid; align-content: start; gap: 2px; }
-  .item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
+  .chrome { display: flex; align-items: center; gap: 1rem; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .address {
+    flex: 1; max-width: 360px; margin: 0 auto; padding: 3px 10px; border-radius: 6px;
+    background: var(--bg); color: var(--muted); font-size: 0.75rem; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .body { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
+  aside { border-right: 1px solid var(--border); padding: 12px 10px; display: grid; align-content: start; gap: 2px; }
+  .mark { margin: 2px 8px 12px; }
+  .item { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
   .item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
-  .panel { padding: 14px; display: grid; gap: 14px; align-content: start; }
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: grid; }
-  .stat strong { font-size: 1.3rem; font-family: var(--font-display); }
-  .stat small { color: var(--muted); font-size: 0.72rem; }
-  .table { border: 1px solid var(--border); border-radius: 10px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 9px 10px; }
+  .panel { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+  .stat small, .chart small { color: var(--muted); font-size: 0.72rem; }
+  .stat strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat em { font-style: normal; color: var(--accent-text); font-size: 0.72rem; font-weight: 600; }
+  .chart { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; margin-top: 8px; }
+  .bars span {
+    flex: 1; height: var(--h); border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, color-mix(in srgb, var(--accent) 35%, transparent), var(--accent));
+    transform-origin: bottom; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.4s + var(--i) * 50ms);
+  }
+  @keyframes rise { from { transform: scaleY(0); } }
+  .table { border: 1px solid var(--border); border-radius: 8px; }
+  .row { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr auto; gap: 8px; align-items: center; padding: 9px 12px; }
   .row + .row { border-top: 1px solid var(--border); }
   .pill { background: var(--accent-soft); color: var(--accent-text); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
-  @media (max-width: 520px) {
-    .body { grid-template-columns: 44px minmax(0, 1fr); }
+  @media (max-width: 640px) {
+    .body { grid-template-columns: 46px minmax(0, 1fr); }
+    aside { padding: 10px 6px; }
+    .mark { margin: 2px auto 10px; }
     .item span { display: none; }
     .item { justify-content: center; padding: 8px 0; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:last-child { display: none; }
+    .who { display: none; }
+    .row { grid-template-columns: 1fr 1fr auto; }
   }
 </style>

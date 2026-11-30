@@ -1,0 +1,41 @@
+---
+import { featureGroups } from '../data/features';
+import { integrations } from '../data/integrations';
+
+const stats = [
+  { value: featureGroups.reduce((n, g) => n + g.items.length, 0), suffix: '', label: 'features in one platform' },
+  { value: featureGroups.length, suffix: '', label: 'areas, from catalog to operations' },
+  { value: integrations.filter((i) => i.plugin).length, suffix: '', label: 'ready-made plugins' },
+  { value: 0, suffix: 's', label: 'downtime when you update' },
+];
+---
+
+<section class="stats">
+  <div class="container">
+    <dl>
+      {stats.map((s, i) => (
+        <div class="stat" data-reveal style={`--d:${i}`}>
+          <dt><span data-count={s.value}>{s.value}</span>{s.suffix}</dt>
+          <dd>{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stats { padding: 1rem 0 0; }
+  dl {
+    margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden;
+  }
+  .stat { padding: 1.5rem 1.25rem; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--border); }
+  dt { font-size: clamp(2rem, 3vw + 1rem, 2.8rem); font-weight: 650; letter-spacing: -0.03em; color: var(--accent-text); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  dd { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 720px) {
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
+  }
+</style>
