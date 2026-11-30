@@ -33,7 +33,7 @@ const { group } = Astro.props;
   header p { margin: 0; }
   .icon {
     flex: none; display: grid; place-items: center; width: 48px; height: 48px;
-    border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 1.5rem;
+    border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); font-size: 1.5rem;
   }
   dl { margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }

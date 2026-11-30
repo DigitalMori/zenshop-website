@@ -30,9 +30,9 @@ const { group, preview = 4 } = Astro.props;
   .card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); color: var(--text); }
   .icon {
     display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem;
-    border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 1.4rem;
+    border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); font-size: 1.4rem;
   }
   p { font-size: 0.95rem; }
   ul { margin: auto 0 0; padding: 0; list-style: none; display: grid; gap: 0.3rem; font-size: 0.9rem; }
-  li::before { content: '·'; color: var(--accent); font-weight: 700; margin-right: 0.5rem; }
+  li::before { content: '·'; color: var(--accent-text); font-weight: 700; margin-right: 0.5rem; }
 </style>

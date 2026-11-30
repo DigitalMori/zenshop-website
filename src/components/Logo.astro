@@ -1,0 +1,23 @@
+---
+/**
+ * ZenShop wordmark, the same files ZenShop ships in app/static/zenshop:
+ * logo-light.png (light wordmark, for dark backgrounds) and logo-dark.png (for light backgrounds).
+ */
+import { url } from '../data/site';
+
+interface Props {
+  height?: number;
+}
+
+const { height = 22 } = Astro.props;
+const width = Math.round((512 / 62) * height);
+---
+
+<picture>
+  <source srcset={url('logo-dark.png')} media="(prefers-color-scheme: light)" />
+  <img src={url('logo-light.png')} alt="ZenShop" width={width} height={height} />
+</picture>
+
+<style>
+  img { display: block; height: auto; max-width: 100%; }
+</style>

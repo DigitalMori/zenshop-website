@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { site } from '../data/site';
 
 const links = [
@@ -15,7 +16,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container inner">
     <div>
-      <p class="name"><i class="ti ti-building-store" aria-hidden="true"></i> {site.name}</p>
+      <div class="name"><Logo height={18} /></div>
       <p class="muted small">
         Free software released under the <a href={site.links.license}>GNU {site.license}</a>.
       </p>
@@ -30,11 +31,10 @@ const year = new Date().getFullYear();
 <style>
   .footer { border-top: 1px solid var(--border); margin-top: 4rem; padding: 2.5rem 0 2rem; }
   .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
-  .name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin-bottom: 0.25rem; }
-  .name .ti { color: var(--accent); }
+  .name { margin-bottom: 0.75rem; }
   .small { font-size: 0.875rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 0.4rem 2rem; }
   ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  ul a:hover { color: var(--accent); }
+  ul a:hover { color: var(--accent-text); }
   .copy { margin-top: 2rem; }
 </style>

@@ -1,41 +1,50 @@
+/*
+ * Design tokens mirror ZenShop's base theme (app/templates/components/base/_styles.jinja2):
+ * default palette bg #020617, text #f8fafc, accent #32c6a5; dark by default, light theme derived from it.
+ */
 :root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --surface-2: #efece4;
-  --text: #1f2421;
-  --muted: #5b625d;
-  --border: #dedad0;
-  --accent: #2f6b4f;
-  --accent-strong: #24543e;
-  --accent-soft: #dcebe2;
-  --on-accent: #ffffff;
-  --code-bg: #1f2421;
-  --code-text: #e9efe9;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --zen-bg: #020617;
+  --zen-text: #f8fafc;
+  --zen-accent: #32c6a5;
+
+  --bg: var(--zen-bg);
+  --surface: color-mix(in srgb, var(--zen-bg) 95%, var(--zen-text) 5%);
+  --surface-2: color-mix(in srgb, var(--zen-bg) 91%, var(--zen-text) 9%);
+  --text: var(--zen-text);
+  --muted: color-mix(in srgb, var(--zen-text) 62%, transparent);
+  --border: color-mix(in srgb, var(--zen-text) 10%, transparent);
+  --border-strong: color-mix(in srgb, var(--zen-text) 18%, transparent);
+  --accent: var(--zen-accent);
+  --accent-text: var(--zen-accent);
+  --accent-strong: color-mix(in srgb, var(--zen-accent) 86%, var(--zen-text) 14%);
+  --accent-soft: color-mix(in srgb, var(--zen-accent) 14%, transparent);
+  --on-accent: var(--zen-bg);
+  --code-bg: #0b1120;
+  --code-text: #e2e8f0;
+  --radius: 0.625rem;
+  --radius-sm: 0.5rem;
+  --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.52), 0 2px 6px -1px rgba(0, 0, 0, 0.28);
   --max: 1120px;
-  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  color-scheme: light;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font);
+  --font-mono: ui-monospace, 'JetBrains Mono', 'DejaVu Sans Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --bg: #121513;
-    --surface: #1a1e1b;
-    --surface-2: #222723;
-    --text: #e8ece9;
-    --muted: #a2aba5;
-    --border: #2e3530;
-    --accent: #7cc4a0;
-    --accent-strong: #9bd6b8;
-    --accent-soft: #1f3529;
-    --on-accent: #0e1a13;
-    --code-bg: #0b0d0c;
-    --code-text: #d9e3dc;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
-    color-scheme: dark;
+    --bg: var(--zen-text);
+    --surface: #ffffff;
+    --surface-2: color-mix(in srgb, var(--zen-text) 55%, #e2e8f0);
+    --text: var(--zen-bg);
+    --muted: color-mix(in srgb, var(--zen-bg) 78%, #64748b);
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --accent-text: color-mix(in srgb, var(--zen-accent) 62%, #000000);
+    --accent-strong: color-mix(in srgb, var(--zen-accent) 85%, #000000);
+    --accent-soft: color-mix(in srgb, var(--zen-accent) 14%, #ffffff);
+    --shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+    color-scheme: light;
   }
 }
 
@@ -48,6 +57,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -55,14 +65,16 @@ body {
 }
 
 h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
-h1, h2 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3 { letter-spacing: -0.022em; }
+h1, h2 { font-weight: 650; }
+h3 { font-weight: 600; }
 h1 { font-size: clamp(2.2rem, 5vw + 1rem, 3.8rem); }
 h2 { font-size: clamp(1.7rem, 2.5vw + 1rem, 2.4rem); }
 h3 { font-size: 1.1rem; }
 p { margin: 0 0 1em; }
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 a:hover { color: var(--accent-strong); }
-code { font-family: var(--font-mono); font-size: 0.9em; }
+code { font-family: var(--font-mono); font-size: 0.9em; font-variant-numeric: slashed-zero; }
 
 .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .container { padding: 0 24px; } }
@@ -75,7 +87,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.75rem;
 }
 
@@ -84,7 +96,7 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
@@ -92,8 +104,9 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-strong); color: var(--on-accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
 .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-text); }
 
 .ti { line-height: 1; }
 

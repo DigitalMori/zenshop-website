@@ -23,7 +23,10 @@ npm run preview
 | `src/pages/` | `index` (landing page), `features` (full tour), `404`. |
 | `src/styles/global.css` | Design tokens (light and dark) and shared styles. |
 
-Icons come from [Tabler Icons 2.47.0](https://tabler.io/icons), the same set ZenShop uses.
+The look follows ZenShop's own theme: the default palette (`#020617`, `#f8fafc`, accent `#32c6a5`),
+the Inter typeface (self-hosted in `public/fonts`, SIL OFL 1.1), the ZenShop logo and favicon from
+`app/static/zenshop`, and [Tabler Icons 2.47.0](https://tabler.io/icons). The site is dark by default
+and switches to ZenShop's light theme when the visitor's system prefers it.
 
 ## Deployment
 

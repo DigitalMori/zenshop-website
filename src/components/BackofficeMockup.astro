@@ -55,7 +55,7 @@ const orders = [
   .body { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 280px; }
   aside { border-right: 1px solid var(--border); padding: 10px 8px; display: grid; align-content: start; gap: 2px; }
   .item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; color: var(--muted); white-space: nowrap; }
-  .item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
   .panel { padding: 14px; display: grid; gap: 14px; align-content: start; }
   .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .stat { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: grid; }
@@ -64,7 +64,7 @@ const orders = [
   .table { border: 1px solid var(--border); border-radius: 10px; }
   .row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; padding: 9px 10px; }
   .row + .row { border-top: 1px solid var(--border); }
-  .pill { background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+  .pill { background: var(--accent-soft); color: var(--accent-text); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
   @media (max-width: 520px) {
     .body { grid-template-columns: 44px minmax(0, 1fr); }
     .item span { display: none; }
