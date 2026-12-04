@@ -6,14 +6,11 @@
  */
 import { featureGroups } from '../data/features';
 import { url } from '../data/site';
-
-const total = featureGroups.length;
 ---
 
 <section id="story" class="story">
   <div class="container">
-    <header class="head" data-reveal>
-      <span class="eyebrow">Features</span>
+    <header class="head">
       <h2>Ten modules, one back office</h2>
       <p class="secondary">Pick any area to inspect what ships out of the box</p>
     </header>
@@ -35,7 +32,6 @@ const total = featureGroups.length;
               <i class={`ti ti-${g.icon}`} aria-hidden="true"></i>
               <span>{g.title}</span>
             </span>
-            <span class="tab-num mono">{i + 1}</span>
           </button>
         ))}
       </div>
@@ -51,7 +47,7 @@ const total = featureGroups.length;
           >
             <div class="panel-top">
               <span class="icon"><i class={`ti ti-${g.icon}`} aria-hidden="true"></i></span>
-              <span class="count mono">{i + 1} <span>/ {total}</span></span>
+              <span class="count mono">{g.items.length} capabilities</span>
             </div>
             <h3>{g.title}</h3>
             <p class="summary secondary">{g.summary}</p>

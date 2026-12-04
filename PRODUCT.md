@@ -32,7 +32,7 @@ ZenShop combines three mechanisms rarely found together in one self-hosted open-
 - Static Astro site deployed to GitHub Pages (`https://digitalmori.github.io/zenshop-website/`) via `.github/workflows/deploy.yml` on every push to `main` and a daily scheduled rebuild (05:17 UTC).
 - At build time, `src/lib/workshop.ts` fetches the live plugin count from the ZenShop Workshop catalog (`https://zenshop-workshop.digitalmori.dev/api/v1/catalog`), falling back cleanly to the bundled plugin count if unreachable.
 - Visitors evaluate ZenShop across three routes: `/` (landing page), `/features/` (complete 10-area feature tour), and `/404`.
-- Developers install and test ZenShop via Git + Python venv + FastAPI/Uvicorn (`sqlite` quick start or Docker Compose + MySQL), and deploy behind Caddy or nginx with systemd or Docker.
+- Developers install and test ZenShop via Git + Python venv + FastAPI/Uvicorn (`sqlite` quick start or Docker Compose + MySQL), and deploy behind nginx with systemd or Docker.
 
 ## Capabilities and Constraints
 

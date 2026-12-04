@@ -12,8 +12,7 @@ const { id, eyebrow, title, intro, tone = 'plain' } = Astro.props;
 
 <section id={id} class:list={['section', tone]}>
   <div class="container">
-    <header class="head" data-reveal>
-      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <header class="head">
       <h2>{title}</h2>
       {intro && <p class="secondary intro">{intro}</p>}
     </header>

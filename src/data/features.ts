@@ -145,7 +145,7 @@ export const featureGroups: FeatureGroup[] = [
     summary: 'Self-hosted and self-updating, with zero downtime.',
     items: [
       { title: 'Signed self-updates', text: 'Ed25519-signed releases, anti-downgrade checks and one-click updates from the back office.' },
-      { title: 'Zero-downtime deploys', text: 'Blue/green switch behind Caddy or nginx, with automatic rollback on failure.' },
+      { title: 'Zero-downtime deploys', text: 'Blue/green switch behind nginx, with automatic rollback on failure.' },
       { title: 'systemd or Docker', text: 'Run on a plain server or in containers; MySQL or SQLite.' },
       { title: 'Health and readiness', text: '/health and /ready probes, traffic analytics and built-in caching.' },
     ],

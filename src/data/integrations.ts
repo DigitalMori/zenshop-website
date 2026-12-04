@@ -41,6 +41,5 @@ export const integrations: Integration[] = [
   { name: 'Docker', icon: 'brand-docker', category: 'Infrastructure' },
   { name: 'MySQL', icon: 'brand-mysql', category: 'Infrastructure' },
   { name: 'SQLite', icon: 'database', category: 'Infrastructure' },
-  { name: 'Caddy', icon: 'server', category: 'Infrastructure' },
   { name: 'nginx', icon: 'server', category: 'Infrastructure' },
 ];
