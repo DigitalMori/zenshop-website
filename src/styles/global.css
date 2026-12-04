@@ -109,12 +109,12 @@
 
   --border: rgba(25, 26, 25, 0.1);
   --border-strong: rgba(25, 26, 25, 0.18);
-  --ring-stroke: rgba(42, 36, 30, 0.14);
-  --ring-warm: rgba(154, 102, 58, 0.2);
-  --ring-accent: rgba(15, 118, 96, 0.32);
-  --ring-band-fill: rgba(154, 102, 58, 0.032);
-  --ring-heart-core: rgba(15, 118, 96, 0.11);
-  --ring-heart-mid: rgba(168, 116, 68, 0.08);
+  --ring-stroke: rgba(32, 28, 24, 0.34);
+  --ring-warm: rgba(132, 82, 42, 0.44);
+  --ring-accent: rgba(15, 118, 96, 0.58);
+  --ring-band-fill: rgba(154, 102, 58, 0.05);
+  --ring-heart-core: rgba(15, 118, 96, 0.16);
+  --ring-heart-mid: rgba(168, 116, 68, 0.12);
   --ring-heart-outer: rgba(42, 36, 30, 0.015);
 
   --accent-text: #0f7660;
@@ -165,12 +165,12 @@
 
     --border: rgba(25, 26, 25, 0.1);
     --border-strong: rgba(25, 26, 25, 0.18);
-    --ring-stroke: rgba(42, 36, 30, 0.14);
-    --ring-warm: rgba(154, 102, 58, 0.2);
-    --ring-accent: rgba(15, 118, 96, 0.32);
-    --ring-band-fill: rgba(154, 102, 58, 0.032);
-    --ring-heart-core: rgba(15, 118, 96, 0.11);
-    --ring-heart-mid: rgba(168, 116, 68, 0.08);
+    --ring-stroke: rgba(32, 28, 24, 0.34);
+    --ring-warm: rgba(132, 82, 42, 0.44);
+    --ring-accent: rgba(15, 118, 96, 0.58);
+    --ring-band-fill: rgba(154, 102, 58, 0.05);
+    --ring-heart-core: rgba(15, 118, 96, 0.16);
+    --ring-heart-mid: rgba(168, 116, 68, 0.12);
     --ring-heart-outer: rgba(42, 36, 30, 0.015);
 
     --accent-text: #0f7660;
