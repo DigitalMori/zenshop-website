@@ -14,18 +14,38 @@ const nav = [
     <a class="brand" href={url()} aria-label={`${site.name} home`}>
       <Logo height={20} />
     </a>
-    <nav aria-label="Main">
+    <nav class="desktop-nav" aria-label="Main">
       <ul>
-        {nav.map((item) => <li class="nav-item"><a href={item.href}>{item.label}</a></li>)}
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li>
           <a class="github" href={site.links.repo} aria-label="ZenShop on GitHub">
             <i class="ti ti-brand-github" aria-hidden="true"></i>
-            <span class="github-label">GitHub</span>
+            <span>GitHub</span>
           </a>
         </li>
       </ul>
     </nav>
+    <div class="mobile-actions">
+      <a class="github icon-only" href={site.links.repo} aria-label="ZenShop on GitHub">
+        <i class="ti ti-brand-github" aria-hidden="true"></i>
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+    </div>
   </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+    <ul class="container">
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href={site.links.repo}>GitHub repository</a></li>
+    </ul>
+  </nav>
 </header>
 
 <script>
@@ -33,6 +53,29 @@ const nav = [
   const sync = () => header?.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', sync, { passive: true });
   sync();
+
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const drawer = document.querySelector<HTMLElement>('#mobile-nav');
+  if (toggle && drawer) {
+    const close = () => {
+      drawer.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    };
+    toggle.addEventListener('click', () => {
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    drawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hidden) {
+        close();
+        toggle.focus();
+      }
+    });
+  }
 </script>
 
 <style>
@@ -57,9 +100,10 @@ const nav = [
   .brand {
     display: inline-flex;
     align-items: center;
+    height: 44px;
     flex: none;
   }
-  ul {
+  .desktop-nav ul {
     display: flex;
     align-items: center;
     gap: 24px;
@@ -67,7 +111,7 @@ const nav = [
     margin: 0;
     padding: 0;
   }
-  nav a {
+  .desktop-nav a {
     display: inline-flex;
     align-items: center;
     height: 36px;
@@ -77,14 +121,20 @@ const nav = [
     font-size: 14px;
     transition: color var(--dur-fast) var(--ease);
   }
-  nav a:hover { color: var(--text); }
+  .desktop-nav a:hover { color: var(--text); }
   .github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 8px;
+    height: 36px;
     padding: 0 12px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-control);
     background: var(--surface);
     color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
     font-weight: 500;
     transition:
       background-color var(--dur-fast) var(--ease),
@@ -99,9 +149,65 @@ const nav = [
     font-size: 16px;
     color: var(--muted);
   }
+
+  .mobile-actions {
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-only,
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .menu-toggle:hover,
+  .icon-only:hover {
+    background: var(--surface-2);
+  }
+  .menu-toggle .ti,
+  .icon-only .ti {
+    font-size: 18px;
+    color: var(--text-2);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    display: grid;
+    gap: 4px;
+  }
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .mobile-nav a:hover { color: var(--accent-text); }
+
   @media (max-width: 640px) {
-    ul { gap: 16px; }
-    .nav-item:not(:first-child), .github-label { display: none; }
-    .github { padding: 0 8px; }
+    .desktop-nav { display: none; }
+    .mobile-actions { display: flex; }
   }
 </style>
