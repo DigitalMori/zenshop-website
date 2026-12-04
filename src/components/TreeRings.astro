@@ -1,8 +1,8 @@
 ---
 /**
  * Organic tree-ring (nenrin) SVG backdrop generated deterministically at build time.
- * Uses low-frequency harmonic radial perturbation around an off-center pith so every ring
- * reads as natural timber grain rather than mechanical concentric circles.
+ * Uses low-frequency harmonic radial perturbation around an off-center pith with
+ * alternating fine/bold seasonal rings and radial wood checks.
  */
 
 interface RingConfig {
@@ -22,31 +22,28 @@ function buildOrganicRing(
   steps = 72,
 ): string {
   const pts: Array<[number, number]> = [];
-  // Inner rings stay rounder; outer rings accumulate gentle natural asymmetry.
-  const wobbleScale = Math.min(1, baseR / 220);
+  const wobbleScale = Math.min(1, baseR / 210);
   const p1 = seed * 1.7 + ringIndex * 0.08;
   const p2 = seed * 3.1 - ringIndex * 0.05;
   const p3 = seed * 5.3 + ringIndex * 0.11;
   const p4 = seed * 2.3 + ringIndex * 0.04;
 
-  // Slight natural eccentricity (off-center growth bias)
-  const driftX = Math.cos(seed) * ringIndex * 0.45;
-  const driftY = Math.sin(seed * 1.3) * ringIndex * 0.35;
+  const driftX = Math.cos(seed) * ringIndex * 0.55;
+  const driftY = Math.sin(seed * 1.3) * ringIndex * 0.4;
 
   for (let i = 0; i < steps; i++) {
     const t = (i / steps) * Math.PI * 2;
     const harmonic =
-      Math.sin(t * 2 + p1) * 0.032 +
-      Math.sin(t * 3 + p2) * 0.022 +
-      Math.cos(t * 5 + p3) * 0.012 +
-      Math.sin(t * 7 + p4) * 0.006;
+      Math.sin(t * 2 + p1) * 0.036 +
+      Math.sin(t * 3 + p2) * 0.025 +
+      Math.cos(t * 5 + p3) * 0.014 +
+      Math.sin(t * 7 + p4) * 0.007;
     const r = baseR * (1 + harmonic * wobbleScale);
     const x = cx + driftX + Math.cos(t) * r;
     const y = cy + driftY + Math.sin(t) * r;
     pts.push([Number(x.toFixed(1)), Number(y.toFixed(1))]);
   }
 
-  // Smooth closed Catmull-Rom-like quadratic path through midpoints
   let d = '';
   for (let i = 0; i < steps; i++) {
     const curr = pts[i];
@@ -67,18 +64,17 @@ function buildOrganicRing(
 
 function generateTrunk(cfg: RingConfig) {
   const rings: Array<{ d: string; width: number; accent: boolean; opacity: number }> = [];
-  let r = 10;
+  let r = 12;
   for (let i = 0; i < cfg.count; i++) {
-    // Organic varying growth-year spacing (tighter & looser seasons)
-    const season = 0.72 + 0.56 * (0.5 + 0.5 * Math.sin(i * 0.65 + cfg.seed));
+    const season = 0.7 + 0.6 * (0.5 + 0.5 * Math.sin(i * 0.7 + cfg.seed));
     const step = (cfg.maxR / cfg.count) * season;
     r += step;
     if (r > cfg.maxR) break;
 
     const progress = r / cfg.maxR;
-    const accent = i === Math.floor(cfg.count * 0.38) || i === Math.floor(cfg.count * 0.72);
-    const width = i % 5 === 0 ? 1.25 : 0.85;
-    const opacity = Number((0.92 - progress * 0.45).toFixed(2));
+    const accent = i === Math.floor(cfg.count * 0.35) || i === Math.floor(cfg.count * 0.68);
+    const width = i % 4 === 0 ? 1.9 : 1.15;
+    const opacity = Number((1 - progress * 0.32).toFixed(2));
     rings.push({
       d: buildOrganicRing(cfg.cx, cfg.cy, r, cfg.seed, i),
       width,
@@ -87,11 +83,10 @@ function generateTrunk(cfg: RingConfig) {
     });
   }
 
-  // Three delicate radial timber checks emanating from near the pith
   const checks = [0.42, 2.55, 4.68].map((angleOffset, idx) => {
     const a = angleOffset + cfg.seed * 0.4;
     const startR = 14 + idx * 8;
-    const endR = cfg.maxR * (0.58 + idx * 0.11);
+    const endR = cfg.maxR * (0.64 + idx * 0.1);
     const x1 = (cfg.cx + Math.cos(a) * startR).toFixed(1);
     const y1 = (cfg.cy + Math.sin(a) * startR).toFixed(1);
     const mx = (cfg.cx + Math.cos(a + 0.03) * ((startR + endR) * 0.52)).toFixed(1);
@@ -104,50 +99,29 @@ function generateTrunk(cfg: RingConfig) {
   return { rings, checks, cx: cfg.cx, cy: cfg.cy };
 }
 
-const topRight = generateTrunk({ seed: 1.2, count: 24, cx: 360, cy: 350, maxR: 330 });
-const midLeft = generateTrunk({ seed: 4.1, count: 20, cx: 340, cy: 360, maxR: 310 });
-const bottomRight = generateTrunk({ seed: 7.4, count: 18, cx: 350, cy: 350, maxR: 290 });
+const trunks = [
+  { cls: 'trunk-hero-right', data: generateTrunk({ seed: 1.2, count: 24, cx: 350, cy: 350, maxR: 330 }) },
+  { cls: 'trunk-hero-left', data: generateTrunk({ seed: 2.9, count: 20, cx: 350, cy: 350, maxR: 310 }) },
+  { cls: 'trunk-mid-right', data: generateTrunk({ seed: 4.7, count: 22, cx: 350, cy: 350, maxR: 320 }) },
+  { cls: 'trunk-bottom-left', data: generateTrunk({ seed: 7.4, count: 20, cx: 350, cy: 350, maxR: 300 }) },
+];
 ---
 
 <div class="nenrin-layer" aria-hidden="true">
-  <svg class="trunk trunk-top" viewBox="0 0 700 700" fill="none">
-    <circle cx={topRight.cx} cy={topRight.cy} r="2.2" class="pith" />
-    {topRight.checks.map((d) => <path d={d} class="check" />)}
-    {topRight.rings.map((ring) => (
-      <path
-        d={ring.d}
-        class:list={['ring', { accent: ring.accent }]}
-        stroke-width={ring.width}
-        style={`opacity:${ring.opacity}`}
-      />
-    ))}
-  </svg>
-
-  <svg class="trunk trunk-mid" viewBox="0 0 700 700" fill="none">
-    <circle cx={midLeft.cx} cy={midLeft.cy} r="2" class="pith" />
-    {midLeft.checks.map((d) => <path d={d} class="check" />)}
-    {midLeft.rings.map((ring) => (
-      <path
-        d={ring.d}
-        class:list={['ring', { accent: ring.accent }]}
-        stroke-width={ring.width}
-        style={`opacity:${ring.opacity}`}
-      />
-    ))}
-  </svg>
-
-  <svg class="trunk trunk-bottom" viewBox="0 0 700 700" fill="none">
-    <circle cx={bottomRight.cx} cy={bottomRight.cy} r="2" class="pith" />
-    {bottomRight.checks.map((d) => <path d={d} class="check" />)}
-    {bottomRight.rings.map((ring) => (
-      <path
-        d={ring.d}
-        class:list={['ring', { accent: ring.accent }]}
-        stroke-width={ring.width}
-        style={`opacity:${ring.opacity}`}
-      />
-    ))}
-  </svg>
+  {trunks.map(({ cls, data }) => (
+    <svg class={`trunk ${cls}`} viewBox="0 0 700 700" fill="none">
+      <circle cx={data.cx} cy={data.cy} r="3" class="pith" />
+      {data.checks.map((d) => <path d={d} class="check" />)}
+      {data.rings.map((ring) => (
+        <path
+          d={ring.d}
+          class:list={['ring', { accent: ring.accent }]}
+          stroke-width={ring.width}
+          style={`opacity:${ring.opacity}`}
+        />
+      ))}
+    </svg>
+  ))}
 </div>
 
 <style>
@@ -161,23 +135,28 @@ const bottomRight = generateTrunk({ seed: 7.4, count: 18, cx: 350, cy: 350, maxR
   .trunk {
     position: absolute;
     height: auto;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 72%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 48%, transparent 82%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 48%, transparent 82%);
   }
-  .trunk-top {
-    top: -140px;
-    right: -180px;
-    width: clamp(460px, 56vw, 780px);
+  .trunk-hero-right {
+    top: -80px;
+    right: -40px;
+    width: clamp(520px, 50vw, 860px);
   }
-  .trunk-mid {
-    top: 44%;
-    left: -240px;
-    width: clamp(420px, 48vw, 660px);
+  .trunk-hero-left {
+    top: 380px;
+    left: -120px;
+    width: clamp(440px, 42vw, 700px);
   }
-  .trunk-bottom {
-    bottom: -160px;
-    right: -180px;
-    width: clamp(380px, 44vw, 600px);
+  .trunk-mid-right {
+    top: 46%;
+    right: -100px;
+    width: clamp(460px, 44vw, 740px);
+  }
+  .trunk-bottom-left {
+    bottom: -100px;
+    left: -80px;
+    width: clamp(440px, 42vw, 680px);
   }
   .ring {
     stroke: var(--ring-stroke);
@@ -189,17 +168,18 @@ const bottomRight = generateTrunk({ seed: 7.4, count: 18, cx: 350, cy: 350, maxR
   }
   .check {
     stroke: var(--ring-stroke);
-    stroke-width: 0.75;
-    stroke-dasharray: 2 5;
-    opacity: 0.55;
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+    opacity: 0.65;
   }
   .pith {
     fill: var(--ring-accent);
-    opacity: 0.55;
+    opacity: 0.8;
   }
   @media (max-width: 640px) {
-    .trunk-top { top: -110px; right: -160px; width: 420px; }
-    .trunk-mid { left: -210px; width: 380px; }
-    .trunk-bottom { bottom: -120px; right: -150px; width: 360px; }
+    .trunk-hero-right { top: -80px; right: -120px; width: 420px; }
+    .trunk-hero-left { top: 440px; left: -160px; width: 380px; }
+    .trunk-mid-right { right: -160px; width: 380px; }
+    .trunk-bottom-left { bottom: -100px; left: -140px; width: 360px; }
   }
 </style>
