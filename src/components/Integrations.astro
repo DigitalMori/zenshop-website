@@ -1,7 +1,13 @@
 ---
-/** Shoji-lattice grid of the services and technologies ZenShop works with. */
+/** Categorized Shoji grid of core integrations and optional ZenShop Workshop plugins. */
 import Section from './Section.astro';
-import { integrations } from '../data/integrations';
+import { integrations, integrationCategories } from '../data/integrations';
+import { site } from '../data/site';
+
+const groups = integrationCategories.map((category) => ({
+  category,
+  items: integrations.filter((item) => item.category === category),
+}));
 ---
 
 <Section
@@ -10,42 +16,68 @@ import { integrations } from '../data/integrations';
   title="Works with the tools you already use"
   intro="Core support for payments, translation, databases and reverse proxies, extended with optional plugins."
 >
-  <ul class="lattice">
-    {integrations.map((item) => (
-      <li>
-        <span class="name">
-          <i class={`ti ti-${item.icon}`} aria-hidden="true"></i>
-          <span>{item.name}</span>
-        </span>
-        {item.plugin && <span class="tag mono">plugin</span>}
-      </li>
+  <div class="groups">
+    {groups.map((g) => (
+      <div class="group">
+        <h3 class="cat mono">{g.category}</h3>
+        <ul>
+          {g.items.map((item) => (
+            <li>
+              <span class="name">
+                <i class={`ti ti-${item.icon}`} aria-hidden="true"></i>
+                <span>{item.name}</span>
+              </span>
+              {item.plugin && <span class="tag mono">plugin</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
-  </ul>
+  </div>
+  <p class="note muted">
+    Optional integrations install as plugins from the
+    <a href={site.links.workshop}>ZenShop Workshop</a>.
+  </p>
 </Section>
 
 <style>
-  .lattice {
+  .groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  @media (min-width: 640px) {
+    .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  }
+  @media (min-width: 1000px) {
+    .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  }
+  .cat {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    color: var(--muted);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    overflow: hidden;
   }
   li {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    height: 48px;
-    padding: 0 16px;
-    background: var(--surface);
+    height: 44px;
     font-size: 14px;
     color: var(--text);
+  }
+  li + li {
+    border-top: 1px solid var(--border);
   }
   .name {
     display: inline-flex;
@@ -67,5 +99,9 @@ import { integrations } from '../data/integrations';
     line-height: 16px;
     color: var(--muted);
     flex: none;
+  }
+  .note {
+    margin: 32px 0 0;
+    font-size: 14px;
   }
 </style>

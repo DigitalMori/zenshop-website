@@ -43,26 +43,50 @@ const steps = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
+  }
+  li {
+    padding: 24px 0;
+  }
+  li + li {
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 640px) and (max-width: 979px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    li {
+      padding: 28px 24px 28px 0;
+    }
+    li + li {
+      border-top: 0;
+    }
+    li:nth-child(even) {
+      border-left: 1px solid var(--border);
+      padding-left: 24px;
+      padding-right: 0;
+    }
+    li:nth-child(n + 3) {
+      border-top: 1px solid var(--border);
+    }
   }
   @media (min-width: 980px) {
     .steps {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
-  li {
-    padding: 28px 24px 28px 0;
-  }
-  @media (min-width: 980px) {
+    li {
+      padding: 28px 24px 28px 0;
+    }
     li + li {
+      border-top: 0;
       border-left: 1px solid var(--border);
       padding-left: 24px;
     }
-  }
-  @media (max-width: 979px) {
-    li + li { border-top: 1px solid var(--border); }
+    li:last-child {
+      padding-right: 0;
+    }
   }
   .top {
     display: flex;

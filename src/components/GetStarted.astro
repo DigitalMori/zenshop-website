@@ -2,18 +2,25 @@
 import Section from './Section.astro';
 import { site } from '../data/site';
 
-const commands = `git clone ${site.links.repo}.git
+const sqliteCommands = `git clone ${site.links.repo}.git
 cd ZenShop
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # set DB_TYPE="sqlite" for a quick start
+cp .env.example .env && printf '\\nDB_TYPE="sqlite"\\n' >> .env
 uvicorn app.main:app --reload --port 8000`;
+
+const dockerCommands = `git clone ${site.links.repo}.git
+cd ZenShop
+cp .env.example .env
+docker compose up -d
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000`;
 
 const notes = [
   'Python 3.10 or later (3.11 or 3.12 recommended).',
-  'MySQL via the bundled Docker Compose file, or SQLite with no extra services.',
+  'SQLite quick start runs with zero external services; switch to Docker Compose for MySQL.',
   'The schema is created on first start; create your administrator with python manage.py createsuperuser.',
-  'Open http://localhost:8000 for the store and /docs for the API.',
+  'Open http://localhost:8000 for the store and /docs for the OpenAPI reference.',
 ];
 ---
 
@@ -21,20 +28,24 @@ const notes = [
   id="get-started"
   eyebrow="Get started"
   title="Up and running in minutes"
-  intro="Clone the repository, install the dependencies and start the server."
+  intro="Clone the repository, pick SQLite for a zero-dependency start or Docker Compose for MySQL, and launch the server."
   tone="tinted"
 >
   <div class="grid">
     <div class="terminal glass-panel border-gradient" data-reveal>
       <div class="bar">
         <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="title mono">bash</span>
-        <button type="button" class="copy" data-copy={commands} aria-label="Copy the commands">
+        <div class="tabs" role="tablist" aria-label="Install method">
+          <button type="button" role="tab" class="tab active" aria-selected="true" data-install-tab="sqlite">SQLite quick start</button>
+          <button type="button" role="tab" class="tab" aria-selected="false" data-install-tab="docker">Docker + MySQL</button>
+        </div>
+        <button type="button" class="copy" data-copy={sqliteCommands} aria-label="Copy the commands">
           <i class="ti ti-copy" aria-hidden="true"></i><span>Copy</span>
         </button>
         <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
       </div>
-      <pre class="code" aria-label="Installation commands"><code>{commands.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$</span>{line}</span>)}</code></pre>
+      <pre class="code" data-install-panel="sqlite" aria-label="SQLite installation commands"><code>{sqliteCommands.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$</span>{line}</span>)}</code></pre>
+      <pre class="code" data-install-panel="docker" aria-label="Docker and MySQL installation commands" hidden><code>{dockerCommands.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$</span>{line}</span>)}</code></pre>
     </div>
     <ol class="notes">
       {notes.map((n, i) => (
@@ -47,25 +58,56 @@ const notes = [
   </div>
 </Section>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
-    const label = button.querySelector('span');
-    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
-    button.addEventListener('click', async () => {
+<script define:vars={{ sqliteCommands, dockerCommands }}>
+  const commandsByMode = { sqlite: sqliteCommands, docker: dockerCommands };
+  const tabs = [...document.querySelectorAll('[data-install-tab]')];
+  const panels = [...document.querySelectorAll('[data-install-panel]')];
+  const copyBtn = document.querySelector('[data-copy]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-install-tab') || 'sqlite';
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute('data-install-panel') !== mode;
+      });
+      if (copyBtn && commandsByMode[mode]) {
+        copyBtn.setAttribute('data-copy', commandsByMode[mode]);
+      }
+    });
+  });
+
+  if (copyBtn) {
+    const label = copyBtn.querySelector('span');
+    const status = copyBtn.parentElement?.querySelector('[data-copy-status]');
+    copyBtn.addEventListener('click', async () => {
+      const text = copyBtn.getAttribute('data-copy') ?? '';
       try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        await navigator.clipboard.writeText(text);
         if (label) label.textContent = 'Copied';
         if (status) status.textContent = 'Installation commands copied to clipboard.';
       } catch {
-        if (label) label.textContent = 'Press Ctrl+C';
-        if (status) status.textContent = 'Clipboard unavailable. Press Control C to copy.';
+        const visibleCode = document.querySelector('[data-install-panel]:not([hidden]) code');
+        if (visibleCode && window.getSelection) {
+          const range = document.createRange();
+          range.selectNodeContents(visibleCode);
+          const sel = window.getSelection();
+          sel?.removeAllRanges();
+          sel?.addRange(range);
+        }
+        if (label) label.textContent = 'Selected';
+        if (status) status.textContent = 'Commands selected. Copy manually from your device.';
       }
       setTimeout(() => {
         if (label) label.textContent = 'Copy';
         if (status) status.textContent = '';
-      }, 1800);
+      }, 2000);
     });
-  });
+  }
 </script>
 
 <style>
@@ -86,10 +128,12 @@ const notes = [
   }
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 8px 12px;
     min-height: 44px;
-    padding: 4px 12px 4px 16px;
+    padding: 6px 12px 6px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .dots { display: flex; gap: 6px; }
@@ -99,11 +143,31 @@ const notes = [
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.16);
   }
-  .title {
-    flex: 1;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.5);
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tab {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: var(--radius-xs);
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(230, 228, 222, 0.68);
+    font: inherit;
     font-size: 12px;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+  .tab:hover { color: var(--code-text); }
+  .tab.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+    color: var(--code-text);
   }
   .copy {
     display: inline-flex;
@@ -162,5 +226,8 @@ const notes = [
     font-size: 12px;
     line-height: 20px;
     color: var(--muted);
+  }
+  @media (pointer: coarse) {
+    .tab, .copy { min-height: 44px; }
   }
 </style>

@@ -1,7 +1,8 @@
 ---
 /**
- * Scroll-driven tour of the feature areas: the steps scroll on the right while a sticky
- * stage on the left shows the active area. On narrow screens each step shows its own details.
+ * Compact interactive explorer of ZenShop's 10 feature modules.
+ * On desktop with JS, visitors pick any module from the left Shoji index without 5-viewport scroll fatigue.
+ * Without JS or on mobile, every module renders stacked with full chips and links.
  */
 import { featureGroups } from '../data/features';
 import { url } from '../data/site';
@@ -14,103 +15,150 @@ const total = featureGroups.length;
     <header class="head" data-reveal>
       <span class="eyebrow">Features</span>
       <h2>Ten modules, one back office</h2>
-      <p class="secondary">Scroll through the platform, one area at a time</p>
+      <p class="secondary">Pick any area to inspect what ships out of the box</p>
     </header>
 
-    <div class="layout">
-      <div class="stage" aria-hidden="true">
-        <div class="frame glass-panel border-gradient">
-          {featureGroups.map((g, i) => (
-            <div class:list={['panel', { active: i === 0 }]} data-panel={i}>
-              <div class="panel-top">
-                <span class="icon"><i class={`ti ti-${g.icon}`}></i></span>
-                <span class="count mono">{i + 1} <span>/ {total}</span></span>
-              </div>
-              <h3>{g.title}</h3>
-              <p class="summary secondary">{g.summary}</p>
-              <ul class="chips">
-                {g.items.map((item) => <li>{item.title}</li>)}
-              </ul>
-            </div>
-          ))}
-          <div class="rail"><span class="rail-fill"></span></div>
-        </div>
+    <div class="explorer">
+      <div class="index" role="tablist" aria-label="Feature modules" aria-orientation="vertical">
+        {featureGroups.map((g, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`mod-tab-${g.id}`}
+            class:list={['tab', { active: i === 0 }]}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`mod-panel-${g.id}`}
+            tabindex={i === 0 ? 0 : -1}
+            data-mod-tab={i}
+          >
+            <span class="tab-left">
+              <i class={`ti ti-${g.icon}`} aria-hidden="true"></i>
+              <span>{g.title}</span>
+            </span>
+            <span class="tab-num mono">{i + 1}</span>
+          </button>
+        ))}
       </div>
 
-      <ol class="steps">
+      <div class="panels">
         {featureGroups.map((g, i) => (
-          <li class:list={['step', { active: i === 0 }]} data-step={i}>
-            <span class="num mono">{i + 1} / {total}</span>
-            <h3><i class={`ti ti-${g.icon}`} aria-hidden="true"></i>{g.title}</h3>
-            <p class="secondary">{g.summary}</p>
-            <ul class="chips inline">
+          <article
+            id={`mod-panel-${g.id}`}
+            role="tabpanel"
+            aria-labelledby={`mod-tab-${g.id}`}
+            class:list={['panel glass-panel border-gradient', { active: i === 0 }]}
+            data-mod-panel={i}
+          >
+            <div class="panel-top">
+              <span class="icon"><i class={`ti ti-${g.icon}`} aria-hidden="true"></i></span>
+              <span class="count mono">{i + 1} <span>/ {total}</span></span>
+            </div>
+            <h3>{g.title}</h3>
+            <p class="summary secondary">{g.summary}</p>
+            <ul class="chips">
               {g.items.map((item) => <li>{item.title}</li>)}
             </ul>
             <a class="more" href={url(`features/#${g.id}`)}>
               Explore {g.title.toLowerCase()}
               <i class="ti ti-arrow-right" aria-hidden="true"></i>
             </a>
-          </li>
+          </article>
         ))}
-      </ol>
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-mod-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-mod-panel]')];
+
+  const activate = (index: number, moveFocus = false) => {
+    tabs.forEach((t, i) => {
+      const active = i === index;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+      if (active && moveFocus) t.focus();
+    });
+    panels.forEach((p, i) => {
+      p.classList.toggle('active', i === index);
+    });
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(i));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        activate((i + 1) % tabs.length, true);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activate((i - 1 + tabs.length) % tabs.length, true);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activate(0, true);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activate(tabs.length - 1, true);
+      }
+    });
+  });
+</script>
+
 <style>
   .story {
-    padding: 80px 0 48px;
+    padding: 96px 0;
     scroll-margin-top: 64px;
     border-top: 1px solid var(--border);
   }
   @media (min-width: 900px) {
-    .story { padding: 96px 0 48px; }
+    .story { padding: 120px 0; }
   }
-  .head { max-width: 600px; margin-bottom: 40px; }
+  .head { max-width: 600px; margin-bottom: 48px; }
   .head p { font-size: 16px; margin: 0; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .stage { display: none; }
 
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .step {
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    background: var(--surface);
-  }
-  .num {
-    display: block;
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .step h3 {
+  .index { display: none; }
+  .panels { display: grid; gap: 16px; }
+
+  .panel {
+    padding: 24px;
+    border-radius: var(--radius-panel);
     display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    font-size: 20px;
-    line-height: 1.25;
-    margin: 0 0 8px;
   }
-  .step h3 .ti {
-    width: 20px;
-    font-size: 18px;
-    color: var(--muted);
-    flex: none;
+  .panel .icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-control);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-2);
   }
-  .step p { margin: 0 0 16px; font-size: 15px; }
-  .more {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    margin-top: 16px;
+  .panel .icon .ti { font-size: 18px; }
+  .count { font-size: 13px; line-height: 20px; color: var(--text); }
+  .count span { color: var(--muted); }
+  .panel h3 {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0;
   }
-  .more .ti { font-size: 16px; }
-
+  .summary {
+    font-size: 15px;
+    line-height: 24px;
+    margin: 0;
+    max-width: 520px;
+  }
   .chips {
     list-style: none;
     margin: 0;
@@ -130,125 +178,94 @@ const total = featureGroups.length;
     font-size: 13px;
     line-height: 20px;
   }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: auto;
+    padding-top: 8px;
+    width: max-content;
+  }
+  .more .ti { font-size: 16px; }
 
+  /* Interactive 2-column Shoji explorer activates only on desktop when JS is running */
   @media (min-width: 900px) {
-    .layout {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 64px;
-    }
-    .stage { display: block; }
-    .frame {
-      position: sticky;
-      top: calc(50vh - 216px);
-      height: 432px;
-      border-radius: var(--radius-panel);
-      overflow: hidden;
-    }
-    .panel {
-      position: absolute;
-      inset: 0;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition:
-        opacity var(--dur-enter) var(--ease),
-        transform var(--dur-enter) var(--ease);
-    }
-    .panel.active { opacity: 1; transform: none; }
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .panel .icon {
+    :global(html.js) .explorer {
       display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-control);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text-2);
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
     }
-    .panel .icon .ti { font-size: 18px; }
-    .count {
+    :global(html.js) .index {
+      display: grid;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    :global(html.js) .tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 44px;
+      padding: 0 12px 0 16px;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font: inherit;
       font-size: 14px;
-      line-height: 20px;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-fast) var(--ease),
+        color var(--dur-fast) var(--ease),
+        border-color var(--dur-fast) var(--ease);
+    }
+    :global(html.js) .tab + .tab {
+      border-top: 1px solid var(--border);
+    }
+    :global(html.js) .tab:hover {
+      background: var(--surface);
       color: var(--text);
     }
-    .count span { color: var(--muted); }
-    .panel h3 {
-      font-size: 28px;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin: 8px 0 0;
-    }
-    .summary {
-      font-size: 15px;
-      line-height: 22px;
-      margin: 0 0 8px;
-      max-width: 440px;
-    }
-    .rail {
-      position: absolute;
-      left: 32px;
-      right: 32px;
-      bottom: 24px;
-      height: 2px;
-      background: var(--border);
-      overflow: hidden;
-    }
-    .rail-fill {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(calc((var(--active, 0) + 1) / var(--total, 1)));
-      transition: transform var(--dur-enter) var(--ease);
-    }
-
-    .steps { gap: 0; }
-    .step {
-      min-height: 52vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      padding: 24px 0 24px 24px;
-      border-left: 2px solid var(--border);
-      opacity: 0.45;
-      transition:
-        opacity var(--dur-enter) var(--ease),
-        border-color var(--dur-enter) var(--ease);
-    }
-    .step.active {
-      opacity: 1;
+    :global(html.js) .tab.active {
+      background: var(--surface);
       border-left-color: var(--accent);
+      color: var(--text);
+      font-weight: 500;
     }
-    .step h3 { font-size: 22px; }
-    .step p { max-width: 420px; margin-bottom: 0; }
-    .chips.inline { display: none; }
+    .tab-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tab .ti {
+      width: 18px;
+      font-size: 16px;
+      color: var(--muted);
+      flex: none;
+    }
+    :global(html.js) .tab.active .ti {
+      color: var(--text);
+    }
+    .tab-num {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    :global(html.js) .panel {
+      display: none;
+      min-height: 360px;
+      padding: 32px;
+    }
+    :global(html.js) .panel.active {
+      display: flex;
+    }
+    :global(html.js) .panel h3 {
+      font-size: 28px;
+    }
   }
 </style>
-
-<script>
-  import { observeActive } from '../scripts/scrollSpy';
-
-  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
-  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
-  const frame = document.querySelector<HTMLElement>('.story .frame');
-  frame?.style.setProperty('--total', String(panels.length));
-
-  observeActive(steps, (index) => {
-    steps.forEach((s, i) => s.classList.toggle('active', i === index));
-    panels.forEach((p, i) => p.classList.toggle('active', i === index));
-    frame?.style.setProperty('--active', String(index));
-  });
-</script>

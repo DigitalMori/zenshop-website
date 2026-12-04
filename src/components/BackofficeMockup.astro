@@ -20,18 +20,18 @@ const stats = [
 ];
 
 const bars = [
-  { day: '1', pct: 38 },
-  { day: '2', pct: 52 },
-  { day: '3', pct: 44 },
-  { day: '4', pct: 66 },
-  { day: '5', pct: 58 },
-  { day: '6', pct: 78 },
-  { day: '7', pct: 70 },
-  { day: '8', pct: 86 },
-  { day: '9', pct: 64 },
-  { day: '10', pct: 82 },
-  { day: '11', pct: 74 },
-  { day: '12', pct: 96, today: true },
+  { day: '1', pct: 46 },
+  { day: '2', pct: 60 },
+  { day: '3', pct: 54 },
+  { day: '4', pct: 72 },
+  { day: '5', pct: 66 },
+  { day: '6', pct: 82 },
+  { day: '7', pct: 76 },
+  { day: '8', pct: 88 },
+  { day: '9', pct: 70 },
+  { day: '10', pct: 84 },
+  { day: '11', pct: 78 },
+  { day: 'Today', pct: 96, today: true },
 ];
 
 const orders = [
@@ -41,97 +41,108 @@ const orders = [
 ];
 ---
 
-<figure class="mock glass-panel border-gradient" aria-label="Preview of the ZenShop back office">
-  <div class="chrome">
-    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="address mono">shop.example.com/backoffice</span>
-    <span class="live mono"><span class="status-dot" aria-hidden="true"></span>Store live</span>
-  </div>
-  <div class="body">
-    <aside aria-label="Back-office navigation preview">
-      <div class="brand-row">
-        <img class="mark" src={url('favicon.png')} alt="" width="20" height="20" />
-        <span class="store-name">ZenShop</span>
-      </div>
-      <div class="nav-list">
-        {menu.map((m) => (
-          <div class:list={['item', { active: m.active }]}>
-            <i class={`ti ti-${m.icon}`} aria-hidden="true"></i>
-            <span>{m.label}</span>
-          </div>
-        ))}
-      </div>
-    </aside>
-
-    <div class="panel">
-      <div class="stats">
-        {stats.map((s) => (
-          <div class="stat">
-            <span class="stat-label">{s.label}</span>
-            <strong class="stat-value mono">{s.value}</strong>
-            <span class="stat-delta">{s.delta}</span>
-          </div>
-        ))}
-      </div>
-
-      <div class="chart">
-        <div class="chart-head">
-          <span class="chart-title">Sales, last 12 days</span>
-          <span class="chart-meta mono">€41,920 total</span>
+<figure class="mock-wrap">
+  <div class="mock glass-panel border-gradient" aria-hidden="true">
+    <div class="chrome">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="address mono">shop.example.com/backoffice</span>
+      <span class="live mono"><span class="status-dot"></span>Store live</span>
+    </div>
+    <div class="body">
+      <div class="sidebar">
+        <div class="brand-row">
+          <img class="mark" src={url('favicon.png')} alt="" width="20" height="20" />
+          <span class="store-name">ZenShop</span>
         </div>
-        <div class="plot">
-          <div class="grid-lines" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="nav-list">
+          {menu.map((m) => (
+            <div class:list={['item', { active: m.active }]}>
+              <i class={`ti ti-${m.icon}`}></i>
+              <span>{m.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="stats">
+          {stats.map((s) => (
+            <div class="stat">
+              <span class="stat-label">{s.label}</span>
+              <strong class="stat-value mono">{s.value}</strong>
+              <span class="stat-delta">{s.delta}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="chart">
+          <div class="chart-head">
+            <span class="chart-title">Sales, last 12 days</span>
+            <span class="chart-meta mono">€39,460 total</span>
           </div>
-          <div class="bars">
-            {bars.map((b) => (
-              <div class="bar-col">
-                <div class="bar-track">
-                  <span class:list={['bar', { today: b.today }]} style={`height:${b.pct}%`}></span>
+          <div class="plot">
+            <div class="grid-lines">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="bars">
+              {bars.map((b) => (
+                <div class="bar-col">
+                  <div class="bar-track">
+                    <span class:list={['bar', { today: b.today }]} style={`height:${b.pct}%`}></span>
+                  </div>
+                  <span class="day mono">{b.day}</span>
                 </div>
-                <span class="day mono">{b.day}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="table" role="table" aria-label="Recent orders preview">
-        <div class="row row-head" role="row">
-          <span role="columnheader">Order</span>
-          <span class="col-customer" role="columnheader">Customer</span>
-          <span role="columnheader">Channel</span>
-          <span class="col-total" role="columnheader">Total</span>
-          <span class="col-status" role="columnheader">Status</span>
-        </div>
-        {orders.map((o) => (
-          <div class="row" role="row">
-            <span class="mono" role="cell">{o.id}</span>
-            <span class="col-customer" role="cell">{o.customer}</span>
-            <span class="muted" role="cell">{o.channel}</span>
-            <span class="col-total mono" role="cell">{o.total}</span>
-            <span class="col-status" role="cell">
-              <span class:list={['status-text', { live: o.live }]}>
-                {o.live && <span class="status-dot" aria-hidden="true"></span>}
-                {o.status}
-              </span>
-            </span>
+        <div class="table">
+          <div class="row row-head">
+            <span>Order</span>
+            <span class="col-customer">Customer</span>
+            <span>Channel</span>
+            <span class="col-total">Total</span>
+            <span class="col-status">Status</span>
           </div>
-        ))}
+          {orders.map((o) => (
+            <div class="row">
+              <span class="mono">{o.id}</span>
+              <span class="col-customer">{o.customer}</span>
+              <span class="muted">{o.channel}</span>
+              <span class="col-total mono">{o.total}</span>
+              <span class="col-status">
+                <span class:list={['status-text', { live: o.live }]}>
+                  {o.live && <span class="status-dot"></span>}
+                  {o.status}
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
+  <figcaption class="caption mono">
+    Illustrative preview — online orders and in-store POS sharing one stock and order history
+  </figcaption>
 </figure>
 
 <style>
+  .mock-wrap { margin: 0; }
   .mock {
-    margin: 0;
     border-radius: var(--radius-panel);
     overflow: hidden;
     font-size: 13px;
     text-align: left;
+  }
+  .caption {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
   }
   .chrome {
     display: flex;
@@ -172,7 +183,7 @@ const orders = [
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
   }
-  aside {
+  .sidebar {
     border-right: 1px solid var(--border);
     padding: 16px 12px;
     background: var(--surface-deep);
@@ -369,15 +380,14 @@ const orders = [
 
   @media (max-width: 720px) {
     .live { display: none; }
-    .body { grid-template-columns: 48px minmax(0, 1fr); }
-    aside { padding: 12px 8px; }
-    .brand-row { justify-content: center; padding: 0 0 12px; }
-    .store-name, .item span { display: none; }
-    .item { justify-content: center; padding: 0; }
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
     .panel { padding: 16px; }
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat:last-child { display: none; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stat { padding: 12px; }
+    .stat-value { font-size: 20px; }
+    .stat-delta { display: none; }
     .col-customer { display: none; }
-    .row { grid-template-columns: 64px 64px 1fr 76px; padding: 0 12px; }
+    .row { grid-template-columns: 60px 64px 1fr 76px; padding: 0 12px; }
   }
 </style>

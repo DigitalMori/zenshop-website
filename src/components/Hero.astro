@@ -1,6 +1,6 @@
 ---
 import BackofficeMockup from './BackofficeMockup.astro';
-import { site, url } from '../data/site';
+import { url } from '../data/site';
 ---
 
 <section class="hero">
@@ -12,14 +12,14 @@ import { site, url } from '../data/site';
       </div>
       <div class="detail-col" data-reveal style="--d:1">
         <p class="lead secondary">
-          Self-hosted e-commerce on FastAPI. Catalog, checkout, point of sale,
-          invoicing, translations and plugins in one back office you own.
+          Self-hosted FastAPI commerce with zero SaaS fees: storefront, in-store POS,
+          FatturaPA &amp; EN 16931 e-invoicing, translations and plugins in one back office you own.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href={url('#get-started')}>Get started</a>
-          <a class="btn btn-ghost" href={site.links.repo}>
-            <i class="ti ti-brand-github" aria-hidden="true"></i>
-            View on GitHub
+          <a class="btn btn-primary" href={url('features/')}>Explore features</a>
+          <a class="btn btn-ghost" href={url('#get-started')}>
+            <i class="ti ti-terminal-2" aria-hidden="true"></i>
+            Get started
           </a>
         </div>
       </div>

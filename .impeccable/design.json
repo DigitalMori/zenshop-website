@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T22:43:00Z",
+  "title": "Design System: ZenShop",
+  "extensions": {
+    "colorMeta": {
+      "moss-jade": {
+        "role": "primary",
+        "displayName": "Moss Jade",
+        "canonical": "#32c6a5",
+        "tonalRamp": [
+          "oklch(20% 0.04 170)",
+          "oklch(32% 0.07 170)",
+          "oklch(45% 0.10 170)",
+          "oklch(58% 0.12 170)",
+          "oklch(72% 0.13 170)",
+          "oklch(82% 0.11 170)",
+          "oklch(90% 0.06 170)",
+          "oklch(96% 0.02 170)"
+        ]
+      },
+      "celadon-jade": {
+        "role": "primary",
+        "displayName": "Celadon Jade",
+        "canonical": "#0f7660",
+        "tonalRamp": [
+          "oklch(18% 0.04 172)",
+          "oklch(28% 0.07 172)",
+          "oklch(40% 0.09 172)",
+          "oklch(50% 0.10 172)",
+          "oklch(64% 0.10 172)",
+          "oklch(78% 0.08 172)",
+          "oklch(89% 0.04 172)",
+          "oklch(95% 0.02 172)"
+        ]
+      },
+      "sumi-ink": {
+        "role": "neutral",
+        "displayName": "Sumi Ink",
+        "canonical": "#0b0e0d",
+        "tonalRamp": [
+          "oklch(15% 0.005 155)",
+          "oklch(20% 0.006 155)",
+          "oklch(28% 0.007 155)",
+          "oklch(40% 0.007 155)",
+          "oklch(55% 0.007 155)",
+          "oklch(70% 0.006 155)",
+          "oklch(85% 0.005 155)",
+          "oklch(95% 0.004 155)"
+        ]
+      },
+      "washi-paper": {
+        "role": "neutral",
+        "displayName": "Washi Paper",
+        "canonical": "#f6f4ef",
+        "tonalRamp": [
+          "oklch(22% 0.006 85)",
+          "oklch(34% 0.008 85)",
+          "oklch(46% 0.010 85)",
+          "oklch(60% 0.012 85)",
+          "oklch(74% 0.012 85)",
+          "oklch(86% 0.010 85)",
+          "oklch(93% 0.009 85)",
+          "oklch(97% 0.007 85)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only; regular 400 weight for calm authority." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings and secondary page titles." },
+      "title": { "displayName": "Title", "purpose": "Card, module, and operational step headings." },
+      "body": { "displayName": "Body", "purpose": "Primary readable prose, 16px base with 1.6 line height." },
+      "label": { "displayName": "Label / Mono", "purpose": "Eyebrows, step indices, order IDs, and tabular figures." }
+    },
+    "shadows": [
+      { "name": "frosted-dark-panel", "value": "0 20px 48px rgba(4, 6, 5, 0.48), inset 0 1px 0 rgba(242, 240, 235, 0.1)", "purpose": "Grounds dark frosted Shoji glass panels over the Sumi mist wash." },
+      { "name": "frosted-light-panel", "value": "0 16px 36px rgba(25, 26, 25, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.8)", "purpose": "Soft paper lift for light Washi frosted panels." },
+      { "name": "flat-card-light", "value": "0 1px 2px rgba(25, 26, 25, 0.04)", "purpose": "Whisper-quiet grounding for flat cards in light mode." },
+      { "name": "highlight-top", "value": "inset 0 1px 0 rgba(242, 240, 235, 0.1)", "purpose": "Tactile top rim on primary buttons and active dark rows." }
+    ],
+    "motion": [
+      { "name": "ease-zen", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Single calm deceleration curve across all UI transitions." },
+      { "name": "dur-fast", "value": "200ms", "purpose": "Hover, focus, theme toggle, and press feedback." },
+      { "name": "dur-enter", "value": "480ms", "purpose": "Subtle 6px scroll reveal entrance." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-nav", "value": "640px" },
+      { "name": "tablet", "value": "720px" },
+      { "name": "desktop", "value": "900px" },
+      { "name": "wide", "value": "1000px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary call-to-action in Moss Jade with Deep Pine ink and tactile press feedback.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Get started</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-control, 8px); background: var(--accent, #32c6a5); color: var(--on-accent, #071e18); font: 500 14px/1 Inter, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(242,240,235,0.1); transition: background-color 200ms cubic-bezier(0.22,1,0.36,1), transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: var(--accent-strong, #4ad4b5); } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-text, #32c6a5); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary frosted hairline button for repository or exploration links.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">View on GitHub</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border: 1px solid var(--border-strong, rgba(242,240,235,0.17)); border-radius: var(--radius-control, 8px); background: var(--glass-fill, rgba(18,22,20,0.62)); color: var(--text, #f2f0eb); font: 500 14px/1 Inter, sans-serif; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22,1,0.36,1), transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background: var(--surface-2, #1a1f1d); } .ds-btn-ghost:active { transform: scale(0.98); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--accent-text, #32c6a5); outline-offset: 2px; }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "nav",
+      "refersTo": "theme-toggle",
+      "description": "Frosted header control switching between Sumi dark and Washi light themes.",
+      "html": "<button type=\"button\" class=\"ds-theme-toggle\" aria-label=\"Switch to light theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border-strong, rgba(242,240,235,0.17)); border-radius: var(--radius-control, 8px); background: var(--glass-fill, rgba(18,22,20,0.62)); color: var(--text-2, #cbd0ca); cursor: pointer; transition: background-color 200ms cubic-bezier(0.22,1,0.36,1), color 200ms cubic-bezier(0.22,1,0.36,1), transform 200ms cubic-bezier(0.22,1,0.36,1); } .ds-theme-toggle:hover { background: var(--surface-2, #1a1f1d); color: var(--text, #f2f0eb); } .ds-theme-toggle:active { transform: scale(0.97); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--accent-text, #32c6a5); outline-offset: 2px; }"
+    },
+    {
+      "name": "Shoji Eyebrow",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "Sentence-case monospace section label prefixed by a 16px hairline rule.",
+      "html": "<span class=\"ds-eyebrow\">Open-source commerce</span>",
+      "css": ".ds-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 400 12px/16px ui-monospace, JetBrains Mono, monospace; letter-spacing: 0.02em; color: var(--muted, #939890); } .ds-eyebrow::before { content: ''; width: 16px; height: 1px; background: var(--border-strong, rgba(242,240,235,0.17)); }"
+    },
+    {
+      "name": "Shoji Frosted Panel",
+      "kind": "card",
+      "refersTo": "glass-panel",
+      "description": "Focal frosted glass surface with masked moss-jade-to-stone 1px gradient border.",
+      "html": "<div class=\"ds-glass-panel\"><div class=\"ds-glass-head\"><span class=\"ds-dot\"></span><span>Store live</span></div><p class=\"ds-glass-body\">Frosted Shoji panel reserved for primary focal instruments.</p></div>",
+      "css": ".ds-glass-panel { position: relative; padding: 24px; border-radius: var(--radius-panel, 16px); background-color: var(--glass-fill, rgba(18,22,20,0.62)); background-image: linear-gradient(180deg, var(--glass-sheen-top, rgba(242,240,235,0.07)), var(--glass-sheen-bottom, rgba(242,240,235,0.015))); backdrop-filter: blur(18px) saturate(130%); box-shadow: var(--glass-shadow, 0 20px 48px rgba(4,6,5,0.48), inset 0 1px 0 rgba(242,240,235,0.1)); color: var(--text, #f2f0eb); font-family: Inter, sans-serif; } .ds-glass-panel::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--glass-border-grad, linear-gradient(145deg, rgba(242,240,235,0.22) 0%, rgba(50,198,165,0.34) 45%, rgba(242,240,235,0.08) 100%)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-glass-head { display: inline-flex; align-items: center; gap: 6px; font: 400 12px/16px ui-monospace, monospace; color: var(--text-2, #cbd0ca); margin-bottom: 8px; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent, #32c6a5); } .ds-glass-body { margin: 0; font-size: 14px; line-height: 22px; color: var(--text-2, #cbd0ca); }"
+    },
+    {
+      "name": "Shoji Lattice Cell",
+      "kind": "chip",
+      "refersTo": "lattice-cell",
+      "description": "Flat 1px-partitioned cell used in the Integrations lattice with quiet plugin metadata.",
+      "html": "<div class=\"ds-lattice-cell\"><span>Stripe</span><span class=\"ds-lattice-tag\">plugin</span></div>",
+      "css": ".ds-lattice-cell { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 48px; padding: 0 16px; background: var(--surface, #121614); border: 1px solid var(--border, rgba(242,240,235,0.09)); border-radius: var(--radius-card, 10px); color: var(--text, #f2f0eb); font: 400 14px/1 Inter, sans-serif; } .ds-lattice-tag { font: 400 11px/16px ui-monospace, monospace; color: var(--muted, #939890); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Shoji Ledger",
+    "overview": "ZenShop's showcase borrows the quiet discipline of a Japanese merchant's counter: generous breathing room (Ma), fine 1px structural partitions (Shoji), and warm natural neutrals that stay out of the way of real operational data. Instead of loud SaaS chrome, the interface stays calm, precise, and tactile without decoration, reserving richness for focal product instruments like the back-office ledger preview, the blue/green update sequence, and the quick-start terminal.\n\nThe system is dual-theme by design: a warm Sumi-ink dark canvas by default and an unbleached Washi-paper light canvas, switchable automatically via system preference or manually from the header without flash. Across both themes, ZenShop's moss-jade brand accent appears sparingly as a quiet signal of action or live status rather than background decoration.",
+    "keyCharacteristics": [
+      "Calm, unhurried typography with regular-weight (400) display headlines and tabular monospace metadata",
+      "Warm Sumi-ink dark surfaces and unbleached Washi-paper light surfaces instead of cold blue-gray defaults",
+      "Flat 1px Shoji hairlines for everyday grids and dividers, paired with frosted glass and masked jade gradient borders on focal panels only",
+      "Strict 4px spacing rhythm with generous vertical Ma (96px mobile, 120px desktop) between sections",
+      "Zero decorative clutter: no gradient text, no neon glows, no infinite marquees, and no fabricated social proof"
+    ],
+    "rules": [
+      { "name": "The One-Accent Rule", "body": "Moss Jade (#32c6a5) is reserved for primary actions, active rails, today's chart highlight, and the 6px live-status dot; icons and secondary numbers stay in neutral stone/ink roles.", "section": "colors" },
+      { "name": "The Dual-Theme Parity Rule", "body": "Every surface, hairline, logo wordmark, and interactive state must resolve cleanly under both data-theme=\"dark\" (Sumi) and data-theme=\"light\" (Washi), maintaining >=4.5:1 text contrast and >=3:1 focus-ring contrast.", "section": "colors" },
+      { "name": "The Regular-Display Rule", "body": "Headings never exceed weight 500 (display and section headlines stay at 400); hierarchy comes from scale, negative space, and neutral contrast rather than heavy bolding.", "section": "typography" },
+      { "name": "The Sentence-Case Rule", "body": "All eyebrows, navigation items, tags, and table headers use sentence case; never apply wide-tracked all-caps labels.", "section": "typography" },
+      { "name": "The Focal-Glass Rule", "body": "Apply frosted glass and masked gradient borders only to primary focal panels (<=1 per viewport); keep surrounding grids, lists, and secondary cards flat on 1px hairlines so the glass feels intentional.", "section": "elevation" },
+      { "name": "The Blur-Fallback Rule", "body": "Every frosted surface declares an opaque-enough fallback fill (--glass-fill-strong) outside @supports (backdrop-filter: blur(1px)) so text remains readable in non-blur environments.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep all spacing and component dimensions on the 4px grid (4, 8, 12, 16, 20, 24, 32, 48, 96, 120px).",
+      "Do use font-variant-numeric: tabular-nums and the monospace stack on all KPIs, order IDs, step numbers, and totals.",
+      "Do preserve data-theme=\"dark\" / data-theme=\"light\" parity across tokens, borders, frosted glass fills, and the adaptive wordmark.",
+      "Do pair every frosted panel with --glass-fill-strong fallback and a 1px masked jade/stone gradient border.",
+      "Do respect prefers-reduced-motion: reduce by disabling all transitions and scroll reveals cleanly."
+    ],
+    "donts": [
+      "Don't introduce purple/blue gradients, gradient text, colored box-shadow glows, or 999px pill badges.",
+      "Don't use font weights above 500 on headings or wide-tracked uppercase labels.",
+      "Don't apply frosted glass blur to every small card or list item; reserve it for focal panels.",
+      "Don't add looping decorative animations (bobbing cards, infinite marquees, pulsing icons, or fake count-ups).",
+      "Don't use raw hex codes inside components when a semantic CSS custom property exists."
+    ]
+  }
+}

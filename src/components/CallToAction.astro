@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, url } from '../data/site';
 ---
 
 <section class="cta">
@@ -8,14 +8,16 @@ import { site } from '../data/site';
       <div class="copy">
         <span class="eyebrow">Open source</span>
         <h2>Your store, your code, your data</h2>
-        <p class="secondary">ZenShop is free software. Star it, try it, or help build it.</p>
+        <p class="secondary">
+          Free software under GNU {site.license}. Explore every module or inspect the codebase on GitHub.
+        </p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href={site.links.repo}>
+        <a class="btn btn-primary" href={url('features/')}>Explore all 10 modules</a>
+        <a class="btn btn-ghost" href={site.links.repo}>
           <i class="ti ti-brand-github" aria-hidden="true"></i>
-          Star on GitHub
+          View on GitHub
         </a>
-        <a class="btn btn-ghost" href={site.links.contributing}>Contribute</a>
       </div>
     </div>
   </div>
@@ -43,5 +45,5 @@ import { site } from '../data/site';
     flex-wrap: wrap;
     gap: 12px;
   }
-  .actions .ti { font-size: 16px; }
+  .actions .ti { font-size: 16px; color: var(--muted); }
 </style>

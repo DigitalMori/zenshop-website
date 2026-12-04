@@ -38,6 +38,7 @@
 
   --accent: var(--zen-accent);
   --accent-text: var(--zen-accent);
+  --accent-text-hover: #4ad4b5;
   --accent-strong: #4ad4b5;
   --accent-soft: rgba(50, 198, 165, 0.12);
   --on-accent: #071e18;
@@ -93,6 +94,7 @@
   --border-strong: rgba(25, 26, 25, 0.18);
 
   --accent-text: #0f7660;
+  --accent-text-hover: #0a5c4b;
   --accent-strong: #26b091;
   --accent-soft: rgba(15, 118, 96, 0.09);
   --on-accent: #071e18;
@@ -136,6 +138,7 @@
     --border-strong: rgba(25, 26, 25, 0.18);
 
     --accent-text: #0f7660;
+    --accent-text-hover: #0a5c4b;
     --accent-strong: #26b091;
     --accent-soft: rgba(15, 118, 96, 0.09);
     --on-accent: #071e18;
@@ -235,7 +238,7 @@ body {
   border: 0;
 }
 
-h1, h2, h3 { margin: 0 0 12px; color: var(--text); }
+h1, h2, h3 { margin: 0 0 12px; color: var(--text); text-wrap: balance; }
 h1 {
   font-size: clamp(36px, 4.4vw + 16px, 56px);
   font-weight: 400;
@@ -258,9 +261,10 @@ h3 {
 p { margin: 0 0 16px; }
 a {
   color: var(--accent-text);
+  text-underline-offset: 3px;
   transition: color var(--dur-fast) var(--ease);
 }
-a:hover { color: var(--accent-strong); }
+a:hover { color: var(--accent-text-hover); }
 
 code {
   font-family: var(--font-mono);
@@ -365,7 +369,7 @@ code {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
