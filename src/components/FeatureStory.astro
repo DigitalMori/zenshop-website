@@ -19,7 +19,7 @@ const total = featureGroups.length;
 
     <div class="layout">
       <div class="stage" aria-hidden="true">
-        <div class="frame">
+        <div class="frame glass-panel border-gradient">
           {featureGroups.map((g, i) => (
             <div class:list={['panel', { active: i === 0 }]} data-panel={i}>
               <div class="panel-top">
@@ -141,10 +141,7 @@ const total = featureGroups.length;
       position: sticky;
       top: calc(50vh - 216px);
       height: 432px;
-      border: 1px solid var(--border-strong);
       border-radius: var(--radius-panel);
-      background: var(--surface);
-      box-shadow: var(--shadow-panel);
       overflow: hidden;
     }
     .panel {

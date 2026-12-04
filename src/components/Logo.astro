@@ -1,7 +1,7 @@
 ---
 /**
- * ZenShop wordmark, the same files ZenShop ships in app/static/zenshop:
- * logo-light.png (light wordmark, for dark backgrounds) and logo-dark.png (for light backgrounds).
+ * ZenShop wordmark, switching cleanly with both system preference and manual data-theme toggle:
+ * logo-light.png for dark Sumi backgrounds, logo-dark.png for light Washi backgrounds.
  */
 import { url } from '../data/site';
 
@@ -13,11 +13,21 @@ const { height = 22 } = Astro.props;
 const width = Math.round((512 / 62) * height);
 ---
 
-<picture>
-  <source srcset={url('logo-dark.png')} media="(prefers-color-scheme: light)" />
-  <img src={url('logo-light.png')} alt="ZenShop" width={width} height={height} />
-</picture>
+<span class="logo-wrap">
+  <img class="logo-for-dark" src={url('logo-light.png')} alt="ZenShop" width={width} height={height} />
+  <img class="logo-for-light" src={url('logo-dark.png')} alt="ZenShop" width={width} height={height} />
+</span>
 
 <style>
+  .logo-wrap { display: inline-flex; align-items: center; }
   img { display: block; height: auto; max-width: 100%; }
+  .logo-for-light { display: none; }
+
+  :global(:root[data-theme='light']) .logo-for-dark { display: none; }
+  :global(:root[data-theme='light']) .logo-for-light { display: block; }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .logo-for-dark { display: none; }
+    :global(:root:not([data-theme])) .logo-for-light { display: block; }
+  }
 </style>

@@ -41,7 +41,7 @@ const orders = [
 ];
 ---
 
-<figure class="mock" aria-label="Preview of the ZenShop back office">
+<figure class="mock glass-panel border-gradient" aria-label="Preview of the ZenShop back office">
   <div class="chrome">
     <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="address mono">shop.example.com/backoffice</span>
@@ -128,13 +128,10 @@ const orders = [
 <style>
   .mock {
     margin: 0;
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
     border-radius: var(--radius-panel);
     overflow: hidden;
     font-size: 13px;
     text-align: left;
-    box-shadow: var(--shadow-panel);
   }
   .chrome {
     display: flex;
@@ -144,7 +141,7 @@ const orders = [
     height: 40px;
     padding: 0 16px;
     border-bottom: 1px solid var(--border);
-    background: var(--surface-deep);
+    background: color-mix(in srgb, var(--surface-deep) 72%, transparent);
   }
   .dots { display: flex; gap: 6px; }
   .dots i {

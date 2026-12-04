@@ -18,6 +18,17 @@ const nav = [
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         <li>
+          <button
+            type="button"
+            class="theme-toggle"
+            data-theme-toggle
+            aria-label="Switch color theme"
+          >
+            <i class="ti ti-sun icon-sun" aria-hidden="true"></i>
+            <i class="ti ti-moon icon-moon" aria-hidden="true"></i>
+          </button>
+        </li>
+        <li>
           <a class="github" href={site.links.repo} aria-label="ZenShop on GitHub">
             <i class="ti ti-brand-github" aria-hidden="true"></i>
             <span>GitHub</span>
@@ -26,6 +37,15 @@ const nav = [
       </ul>
     </nav>
     <div class="mobile-actions">
+      <button
+        type="button"
+        class="theme-toggle icon-only"
+        data-theme-toggle
+        aria-label="Switch color theme"
+      >
+        <i class="ti ti-sun icon-sun" aria-hidden="true"></i>
+        <i class="ti ti-moon icon-moon" aria-hidden="true"></i>
+      </button>
       <a class="github icon-only" href={site.links.repo} aria-label="ZenShop on GitHub">
         <i class="ti ti-brand-github" aria-hidden="true"></i>
       </a>
@@ -40,7 +60,7 @@ const nav = [
       </button>
     </div>
   </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden>
+  <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="Mobile" hidden>
     <ul class="container">
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       <li><a href={site.links.repo}>GitHub repository</a></li>
@@ -50,9 +70,45 @@ const nav = [
 
 <script>
   const header = document.querySelector<HTMLElement>('.header');
-  const sync = () => header?.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', sync, { passive: true });
-  sync();
+  const syncScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', syncScroll, { passive: true });
+  syncScroll();
+
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: light)');
+  const toggles = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')];
+
+  const currentTheme = (): 'light' | 'dark' => {
+    const attr = root.dataset.theme;
+    if (attr === 'light' || attr === 'dark') return attr;
+    return media.matches ? 'light' : 'dark';
+  };
+
+  const syncThemeUI = () => {
+    const theme = currentTheme();
+    const nextLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    toggles.forEach((btn) => {
+      btn.setAttribute('aria-label', nextLabel);
+      btn.setAttribute('title', nextLabel);
+      btn.setAttribute('aria-pressed', String(theme === 'light'));
+    });
+  };
+
+  toggles.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('zenshop-theme', next);
+      } catch {}
+      syncThemeUI();
+    });
+  });
+
+  media.addEventListener('change', () => {
+    if (!root.dataset.theme) syncThemeUI();
+  });
+  syncThemeUI();
 
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const drawer = document.querySelector<HTMLElement>('#mobile-nav');
@@ -83,12 +139,22 @@ const nav = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--bg);
+    background: transparent;
     border-bottom: 1px solid transparent;
-    transition: border-color var(--dur-fast) var(--ease);
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
   }
   .header.scrolled {
+    background-color: var(--glass-fill-strong);
     border-bottom-color: var(--border);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .header.scrolled {
+      background-color: var(--glass-fill);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
   }
   .bar {
     display: flex;
@@ -106,7 +172,7 @@ const nav = [
   .desktop-nav ul {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -122,32 +188,57 @@ const nav = [
     transition: color var(--dur-fast) var(--ease);
   }
   .desktop-nav a:hover { color: var(--text); }
+
+  .theme-toggle,
   .github {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     height: 36px;
-    padding: 0 12px;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-control);
-    background: var(--surface);
+    background: var(--glass-fill);
     color: var(--text);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
+    cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease),
       border-color var(--dur-fast) var(--ease),
-      color var(--dur-fast) var(--ease);
+      color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
   }
+  .theme-toggle {
+    width: 36px;
+    padding: 0;
+  }
+  .github {
+    padding: 0 12px;
+  }
+  .theme-toggle:hover,
   .github:hover {
     background: var(--surface-2);
     color: var(--text);
   }
+  .theme-toggle:active,
+  .github:active {
+    transform: scale(0.97);
+  }
+  .theme-toggle .ti,
   .github .ti {
     font-size: 16px;
-    color: var(--muted);
+    color: var(--text-2);
+  }
+
+  /* Show Sun in dark mode (to switch to light), Moon in light mode (to switch to dark). */
+  .icon-moon { display: none; }
+  :global(:root[data-theme='light']) .icon-sun { display: none; }
+  :global(:root[data-theme='light']) .icon-moon { display: inline-flex; }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme])) .icon-sun { display: none; }
+    :global(:root:not([data-theme])) .icon-moon { display: inline-flex; }
   }
 
   .mobile-actions {
@@ -165,7 +256,7 @@ const nav = [
     padding: 0;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-control);
-    background: var(--surface);
+    background: var(--glass-fill);
     color: var(--text);
     cursor: pointer;
     transition:
@@ -185,7 +276,6 @@ const nav = [
   .mobile-nav {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    background: var(--surface);
   }
   .mobile-nav ul {
     list-style: none;
