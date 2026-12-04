@@ -1,12 +1,13 @@
 ---
 /**
- * Bold geometric concentric-ring SVG backdrop:
- * Pure mathematical circles and open Zen arcs with thick, intentional stroke weights
- * designed to refract crisply behind the frosted glassmorphism surfaces.
+ * Natural geometric Zen concentric-arc SVG backdrop:
+ * Minimal thick strokes (8–22px) with rounded caps, subtle elliptical proportion,
+ * and soft directional gradients—balancing geometric clarity with organic calm.
  */
 
 interface ArcRing {
-  r: number;
+  rx: number;
+  ry: number;
   width: number;
   accent?: boolean;
   dash?: string;
@@ -17,6 +18,7 @@ interface ArcRing {
 interface Cluster {
   id: string;
   cls: string;
+  tilt: number;
   rings: ArcRing[];
 }
 
@@ -24,32 +26,35 @@ const clusters: Cluster[] = [
   {
     id: 'geo-1',
     cls: 'cluster-top',
+    tilt: -14,
     rings: [
-      { r: 72, width: 10, opacity: 0.9 },
-      { r: 128, width: 18, accent: true, dash: '520 290', rotate: -35, opacity: 0.72 },
-      { r: 196, width: 8, opacity: 0.75 },
-      { r: 264, width: 28, dash: '980 680', rotate: 20, opacity: 0.52 },
-      { r: 342, width: 12, opacity: 0.5 },
+      { rx: 74, ry: 70, width: 8, opacity: 0.78 },
+      { rx: 132, ry: 124, width: 16, accent: true, dash: '520 310', rotate: -30, opacity: 0.68 },
+      { rx: 198, ry: 188, width: 10, dash: '880 340', rotate: 40, opacity: 0.6 },
+      { rx: 270, ry: 254, width: 22, dash: '1020 660', rotate: 18, opacity: 0.44 },
+      { rx: 344, ry: 326, width: 12, opacity: 0.36 },
     ],
   },
   {
     id: 'geo-2',
     cls: 'cluster-mid',
+    tilt: 11,
     rings: [
-      { r: 84, width: 14, opacity: 0.85 },
-      { r: 152, width: 24, dash: '620 340', rotate: 110, opacity: 0.55 },
-      { r: 224, width: 12, accent: true, dash: '780 630', rotate: -55, opacity: 0.68 },
-      { r: 304, width: 20, opacity: 0.45 },
+      { rx: 86, ry: 81, width: 12, dash: '380 150', rotate: 20, opacity: 0.72 },
+      { rx: 156, ry: 147, width: 20, dash: '640 340', rotate: 110, opacity: 0.48 },
+      { rx: 228, ry: 215, width: 12, accent: true, dash: '800 620', rotate: -50, opacity: 0.64 },
+      { rx: 306, ry: 290, width: 18, dash: '1260 640', rotate: 15, opacity: 0.38 },
     ],
   },
   {
     id: 'geo-3',
     cls: 'cluster-bottom',
+    tilt: -9,
     rings: [
-      { r: 76, width: 12, accent: true, dash: '310 170', rotate: 45, opacity: 0.7 },
-      { r: 144, width: 22, opacity: 0.6 },
-      { r: 218, width: 10, opacity: 0.65 },
-      { r: 296, width: 26, dash: '1080 780', rotate: -15, opacity: 0.45 },
+      { rx: 78, ry: 74, width: 10, accent: true, dash: '320 170', rotate: 45, opacity: 0.65 },
+      { rx: 148, ry: 140, width: 18, dash: '620 300', rotate: -20, opacity: 0.52 },
+      { rx: 222, ry: 210, width: 10, opacity: 0.5 },
+      { rx: 298, ry: 282, width: 22, dash: '1100 760', rotate: -12, opacity: 0.38 },
     ],
   },
 ];
@@ -58,18 +63,42 @@ const clusters: Cluster[] = [
 <div class="geo-layer" aria-hidden="true">
   {clusters.map((c) => (
     <svg class={`cluster ${c.cls}`} viewBox="0 0 800 800" fill="none">
-      {c.rings.map((ring) => (
-        <circle
-          cx="400"
-          cy="400"
-          r={ring.r}
-          class:list={['ring', { accent: ring.accent }]}
-          stroke-width={ring.width}
-          stroke-dasharray={ring.dash}
-          transform={ring.rotate ? `rotate(${ring.rotate} 400 400)` : undefined}
-          style={ring.opacity ? `opacity:${ring.opacity}` : undefined}
-        />
-      ))}
+      <defs>
+        <linearGradient id={`stroke-${c.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--ring-stroke)" stop-opacity="1" />
+          <stop offset="55%" stop-color="var(--ring-stroke)" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="var(--ring-stroke)" stop-opacity="0.18" />
+        </linearGradient>
+        <linearGradient id={`accent-${c.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--ring-accent)" stop-opacity="1" />
+          <stop offset="65%" stop-color="var(--ring-accent)" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="var(--ring-accent)" stop-opacity="0.12" />
+        </linearGradient>
+        <radialGradient id={`soft-${c.id}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--ring-heart-core)" />
+          <stop offset="55%" stop-color="var(--ring-heart-mid)" />
+          <stop offset="100%" stop-color="transparent" />
+        </radialGradient>
+      </defs>
+
+      <circle cx="400" cy="400" r="350" fill={`url(#soft-${c.id})`} />
+
+      <g transform={`rotate(${c.tilt} 400 400)`}>
+        {c.rings.map((ring) => (
+          <ellipse
+            cx="400"
+            cy="400"
+            rx={ring.rx}
+            ry={ring.ry}
+            class="ring"
+            stroke={ring.accent ? `url(#accent-${c.id})` : `url(#stroke-${c.id})`}
+            stroke-width={ring.width}
+            stroke-dasharray={ring.dash}
+            transform={ring.rotate ? `rotate(${ring.rotate} 400 400)` : undefined}
+            style={ring.opacity ? `opacity:${ring.opacity}` : undefined}
+          />
+        ))}
+      </g>
     </svg>
   ))}
 </div>
@@ -85,8 +114,8 @@ const clusters: Cluster[] = [
   .cluster {
     position: absolute;
     height: auto;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 86%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 86%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 46%, transparent 84%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 46%, transparent 84%);
   }
   .cluster-top {
     top: -140px;
@@ -104,11 +133,7 @@ const clusters: Cluster[] = [
     width: clamp(460px, 44vw, 760px);
   }
   .ring {
-    stroke: var(--ring-stroke);
-    stroke-linecap: butt;
-  }
-  .ring.accent {
-    stroke: var(--ring-accent);
+    stroke-linecap: round;
   }
   @media (max-width: 640px) {
     .cluster-top { top: -100px; right: -140px; width: 440px; }
