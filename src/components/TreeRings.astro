@@ -149,37 +149,37 @@ const trunkBark = buildOrganicRing(400, 400, 352, 1.5, 13, 84);
     </defs>
     <circle cx="320" cy="340" r="270" fill="url(#shishi-glow)" />
 
-    <!-- Upper water feed bamboo spout (kakehi) -->
+    <!-- Upper water feed bamboo spout (kakehi) positioned above the LEFT open mouth -->
     <g class="spout">
-      <path d="M 420 144 L 590 112 L 594 134 L 424 166 Z" class="line tone-warm" stroke-width="2" />
-      <line x1="482" y1="132" x2="486" y2="154" class="line tone-warm" stroke-width="1.8" />
-      <line x1="544" y1="120" x2="548" y2="142" class="line tone-warm" stroke-width="1.8" />
+      <path d="M 16 132 L 196 168 L 192 190 L 12 154 Z" class="line tone-warm" stroke-width="2" />
+      <line x1="76" y1="144" x2="72" y2="166" class="line tone-warm" stroke-width="1.8" />
+      <line x1="138" y1="156" x2="134" y2="178" class="line tone-warm" stroke-width="1.8" />
       <!-- Support post for spout -->
-      <line x1="528" y1="146" x2="528" y2="452" class="line tone-warm" stroke-width="2.4" opacity="0.7" />
-      <line x1="522" y1="248" x2="534" y2="248" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
-      <line x1="522" y1="354" x2="534" y2="354" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
+      <line x1="88" y1="169" x2="88" y2="452" class="line tone-warm" stroke-width="2.4" opacity="0.7" />
+      <line x1="82" y1="262" x2="94" y2="262" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
+      <line x1="82" y1="360" x2="94" y2="360" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
     </g>
 
-    <!-- Gentle water stream pouring from upper spout into rocker -->
-    <path d="M 422 158 Q 408 214 398 266" class="line tone-accent water-stream" stroke-width="2.2" stroke-dasharray="6 6" />
+    <!-- Water stream pouring from upper-left spout into the left beveled mouth -->
+    <path d="M 194 182 Q 186 234 180 288" class="line tone-accent water-stream" stroke-width="2.2" stroke-dasharray="6 6" />
 
-    <!-- Animated tilting bamboo rocker (shishi-odoshi) pivoting at (310, 326) -->
+    <!-- Animated tilting bamboo rocker (shishi-odoshi) pivoting at (310, 332) -->
     <g class="rocker">
-      <!-- Angled bamboo tube with open beveled mouth on the left -->
-      <path d="M 164 294 L 444 336 L 440 364 L 154 320 Z" class="line tone-warm" stroke-width="2.4" />
+      <!-- Horizontal bamboo tube with beveled open mouth on the left, closed tail on the right -->
+      <path d="M 168 318 L 444 318 L 444 346 L 154 346 Z" class="line tone-warm" stroke-width="2.4" />
       <!-- Bamboo nodes -->
-      <line x1="248" y1="307" x2="244" y2="334" class="line tone-warm" stroke-width="2" />
-      <line x1="356" y1="323" x2="352" y2="350" class="line tone-warm" stroke-width="2" />
-      <!-- Water splash droplet at mouth when tipping -->
-      <path d="M 152 326 Q 134 374 142 424" class="line tone-accent spill" stroke-width="2" stroke-dasharray="5 7" />
+      <line x1="252" y1="318" x2="252" y2="346" class="line tone-warm" stroke-width="2" />
+      <line x1="362" y1="318" x2="362" y2="346" class="line tone-warm" stroke-width="2" />
+      <!-- Water emptying from the left mouth into the stone basin when tipped -->
+      <path d="M 156 348 Q 144 392 154 434" class="line tone-accent spill" stroke-width="2.2" stroke-dasharray="5 6" />
     </g>
 
     <!-- Twin vertical bamboo pivot posts & cross-pin -->
     <path d="M 294 314 L 294 456 M 326 314 L 326 456" class="line tone-warm" stroke-width="2.6" />
     <circle cx="310" cy="332" r="5" class="line tone-accent" stroke-width="2" />
 
-    <!-- Rest stone (knocking stone under the tail) -->
-    <path d="M 412 454 C 414 432 454 426 472 442 C 482 450 480 462 466 464 L 424 464 C 414 464 410 460 412 454 Z" class="line tone-base" stroke-width="1.8" />
+    <!-- Rest stone (knocking stone under the right tail) -->
+    <path d="M 412 414 C 414 392 454 386 472 402 C 482 410 480 422 466 424 L 424 424 C 414 424 410 420 412 414 Z" class="line tone-base" stroke-width="1.8" />
 
     <!-- Stone water basin (tsukubai) & concentric ripples -->
     <ellipse cx="164" cy="466" rx="92" ry="26" class="line tone-base" stroke-width="2" />
@@ -246,9 +246,9 @@ const trunkBark = buildOrganicRing(400, 400, 352, 1.5, 13, 84);
   }
 
   @keyframes shishi-tip {
-    0%, 58% { transform: rotate(10deg); }
-    72%, 82% { transform: rotate(-18deg); }
-    92%, 100% { transform: rotate(10deg); }
+    0%, 58% { transform: rotate(18deg); }
+    72%, 82% { transform: rotate(-22deg); }
+    92%, 100% { transform: rotate(18deg); }
   }
   @keyframes shishi-spill {
     0%, 66% { opacity: 0; }
