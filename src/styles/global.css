@@ -22,21 +22,17 @@
   --glass-sheen-top: rgba(255, 255, 255, 0.11);
   --glass-sheen-bottom: rgba(255, 255, 255, 0.015);
   --glass-border-grad: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.3) 0%,
-    rgba(50, 198, 165, 0.42) 42%,
-    rgba(214, 168, 120, 0.24) 74%,
-    rgba(255, 255, 255, 0.1) 100%
+    145deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(242, 240, 235, 0.12) 45%,
+    rgba(242, 240, 235, 0.05) 100%
   );
   --glass-shadow:
-    0 24px 56px rgba(2, 5, 4, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 20px 48px rgba(2, 5, 4, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
   --glass-card-shadow:
-    0 12px 32px rgba(2, 5, 4, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --mist-bg:
-    radial-gradient(58% 36% at 18% 4%, rgba(50, 198, 165, 0.11), transparent 72%),
-    radial-gradient(48% 34% at 84% 20%, rgba(214, 168, 120, 0.075), transparent 72%);
+    0 10px 28px rgba(2, 5, 4, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
 
   --text: var(--zen-text);
   --text-2: #d0d5cf;
@@ -44,9 +40,9 @@
 
   --border: rgba(242, 240, 235, 0.11);
   --border-strong: rgba(242, 240, 235, 0.2);
-  --ring-stroke: rgba(242, 240, 235, 0.24);
-  --ring-warm: rgba(214, 168, 120, 0.32);
-  --ring-accent: rgba(50, 198, 165, 0.48);
+  --ring-stroke: rgba(242, 240, 235, 0.15);
+  --ring-warm: rgba(214, 168, 120, 0.22);
+  --ring-accent: rgba(50, 198, 165, 0.36);
   --ring-band-fill: rgba(214, 168, 120, 0.025);
   --ring-heart-core: rgba(50, 198, 165, 0.14);
   --ring-heart-mid: rgba(186, 136, 86, 0.08);
@@ -62,10 +58,10 @@
   --code-bg: rgba(12, 16, 14, 0.62);
   --code-text: #e8e6e0;
 
-  --radius-panel: 18px;
-  --radius-card: 14px;
-  --radius-control: 10px;
-  --radius-xs: 6px;
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-xs: 4px;
 
   --shadow-sm: var(--glass-card-shadow);
   --shadow-panel: var(--glass-shadow);
@@ -95,21 +91,17 @@
   --glass-sheen-top: rgba(255, 255, 255, 0.78);
   --glass-sheen-bottom: rgba(255, 255, 255, 0.22);
   --glass-border-grad: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(15, 118, 96, 0.36) 44%,
-    rgba(154, 102, 58, 0.24) 76%,
-    rgba(25, 26, 25, 0.14) 100%
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(25, 26, 25, 0.14) 55%,
+    rgba(25, 26, 25, 0.08) 100%
   );
   --glass-shadow:
-    0 20px 48px rgba(28, 24, 18, 0.09),
+    0 18px 40px rgba(28, 24, 18, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.88);
   --glass-card-shadow:
-    0 10px 28px rgba(28, 24, 18, 0.06),
+    0 8px 24px rgba(28, 24, 18, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  --mist-bg:
-    radial-gradient(58% 36% at 18% 4%, rgba(15, 118, 96, 0.08), transparent 72%),
-    radial-gradient(48% 34% at 84% 20%, rgba(168, 116, 68, 0.09), transparent 72%);
 
   --text: #191a19;
   --text-2: #3f403b;
@@ -117,9 +109,9 @@
 
   --border: rgba(25, 26, 25, 0.1);
   --border-strong: rgba(25, 26, 25, 0.18);
-  --ring-stroke: rgba(42, 36, 30, 0.22);
-  --ring-warm: rgba(154, 102, 58, 0.28);
-  --ring-accent: rgba(15, 118, 96, 0.4);
+  --ring-stroke: rgba(42, 36, 30, 0.14);
+  --ring-warm: rgba(154, 102, 58, 0.2);
+  --ring-accent: rgba(15, 118, 96, 0.32);
   --ring-band-fill: rgba(154, 102, 58, 0.032);
   --ring-heart-core: rgba(15, 118, 96, 0.11);
   --ring-heart-mid: rgba(168, 116, 68, 0.08);
@@ -155,21 +147,17 @@
     --glass-sheen-top: rgba(255, 255, 255, 0.78);
     --glass-sheen-bottom: rgba(255, 255, 255, 0.22);
     --glass-border-grad: linear-gradient(
-      140deg,
-      rgba(255, 255, 255, 0.9) 0%,
-      rgba(15, 118, 96, 0.36) 44%,
-      rgba(154, 102, 58, 0.24) 76%,
-      rgba(25, 26, 25, 0.14) 100%
+      145deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(25, 26, 25, 0.14) 55%,
+      rgba(25, 26, 25, 0.08) 100%
     );
     --glass-shadow:
-      0 20px 48px rgba(28, 24, 18, 0.09),
+      0 18px 40px rgba(28, 24, 18, 0.08),
       inset 0 1px 0 rgba(255, 255, 255, 0.88);
     --glass-card-shadow:
-      0 10px 28px rgba(28, 24, 18, 0.06),
+      0 8px 24px rgba(28, 24, 18, 0.05),
       inset 0 1px 0 rgba(255, 255, 255, 0.82);
-    --mist-bg:
-      radial-gradient(58% 36% at 18% 4%, rgba(15, 118, 96, 0.08), transparent 72%),
-      radial-gradient(48% 34% at 84% 20%, rgba(168, 116, 68, 0.09), transparent 72%);
 
     --text: #191a19;
     --text-2: #3f403b;
@@ -177,9 +165,9 @@
 
     --border: rgba(25, 26, 25, 0.1);
     --border-strong: rgba(25, 26, 25, 0.18);
-    --ring-stroke: rgba(42, 36, 30, 0.22);
-    --ring-warm: rgba(154, 102, 58, 0.28);
-    --ring-accent: rgba(15, 118, 96, 0.4);
+    --ring-stroke: rgba(42, 36, 30, 0.14);
+    --ring-warm: rgba(154, 102, 58, 0.2);
+    --ring-accent: rgba(15, 118, 96, 0.32);
     --ring-band-fill: rgba(154, 102, 58, 0.032);
     --ring-heart-core: rgba(15, 118, 96, 0.11);
     --ring-heart-mid: rgba(168, 116, 68, 0.08);
@@ -209,7 +197,6 @@ body {
   position: relative;
   margin: 0;
   background-color: var(--bg);
-  background-image: var(--mist-bg);
   color: var(--text);
   font-family: var(--font);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -384,7 +371,7 @@ code {
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(50, 198, 165, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(2, 5, 4, 0.24);
 }
 .btn-primary:hover {
   background: var(--accent-strong);

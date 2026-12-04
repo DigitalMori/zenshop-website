@@ -1,19 +1,16 @@
 ---
 /**
- * Sculptural organic tree-ring (nenrin) SVG backdrop generated deterministically at build time.
- * Combines warm heartwood radial depth, multi-harmonic irregular growth rings,
- * earlywood/latewood stroke contrast, organic woodblock grain breaks, and radial timber checks
- * so frosted glassmorphism panels refract rich natural geometry across the entire page.
+ * Minimal Zen tree-ring (nenrin) SVG backdrop:
+ * 6–8 wide-spaced, continuous organic contours with a soft ambient radial wash
+ * for frosted glassmorphism refraction—no clutter, no radial cracks, no bark noise.
  */
 
 interface TrunkConfig {
   id: string;
   cls: string;
   seed: number;
-  count: number;
-  cx: number;
-  cy: number;
-  maxR: number;
+  radii: number[];
+  accentIndex: number;
 }
 
 function buildOrganicRing(
@@ -22,28 +19,23 @@ function buildOrganicRing(
   baseR: number,
   seed: number,
   ringIndex: number,
-  steps = 84,
+  steps = 72,
 ): string {
   const pts: Array<[number, number]> = [];
-  const wobbleScale = Math.min(1, Math.pow(baseR / 240, 0.85));
-  const p1 = seed * 1.7 + ringIndex * 0.09;
-  const p2 = seed * 3.1 - ringIndex * 0.06;
-  const p3 = seed * 5.3 + ringIndex * 0.12;
-  const p4 = seed * 2.3 + ringIndex * 0.05;
-  const p5 = seed * 6.7 - ringIndex * 0.08;
+  const wobbleScale = Math.min(1, baseR / 260);
+  const p1 = seed * 1.6 + ringIndex * 0.14;
+  const p2 = seed * 2.9 - ringIndex * 0.1;
+  const p3 = seed * 4.7 + ringIndex * 0.08;
 
-  // Natural off-center reaction wood drift (as in real leaning timber)
-  const driftX = Math.cos(seed * 1.1) * ringIndex * 0.72;
-  const driftY = Math.sin(seed * 1.4) * ringIndex * 0.52;
+  const driftX = Math.cos(seed) * ringIndex * 2.4;
+  const driftY = Math.sin(seed * 1.3) * ringIndex * 1.8;
 
   for (let i = 0; i < steps; i++) {
     const t = (i / steps) * Math.PI * 2;
     const harmonic =
-      Math.sin(t * 2 + p1) * 0.044 +
-      Math.sin(t * 3 + p2) * 0.028 +
-      Math.cos(t * 5 + p3) * 0.016 +
-      Math.sin(t * 7 + p4) * 0.009 +
-      Math.cos(t * 11 + p5) * 0.004;
+      Math.sin(t * 2 + p1) * 0.042 +
+      Math.sin(t * 3 + p2) * 0.024 +
+      Math.cos(t * 5 + p3) * 0.01;
     const r = baseR * (1 + harmonic * wobbleScale);
     const x = cx + driftX + Math.cos(t) * r;
     const y = cy + driftY + Math.sin(t) * r;
@@ -68,122 +60,43 @@ function buildOrganicRing(
   return `${d} Z`;
 }
 
-function generateTrunk(cfg: TrunkConfig) {
-  const rings: Array<{
-    d: string;
-    width: number;
-    tone: 'base' | 'accent' | 'warm';
-    opacity: number;
-    dash?: string;
-    fillBand?: boolean;
-  }> = [];
-
-  let r = 9;
-  for (let i = 0; i < cfg.count; i++) {
-    // Realistic wet/dry year variation: clusters of tight rings + wider growth years
-    const cluster = 0.62 + 0.76 * (0.5 + 0.5 * Math.sin(i * 0.52 + cfg.seed));
-    const fineJitter = 0.85 + 0.3 * (0.5 + 0.5 * Math.cos(i * 1.9 + cfg.seed * 2));
-    const step = (cfg.maxR / cfg.count) * cluster * fineJitter;
-    r += step;
-    if (r > cfg.maxR) break;
-
-    const progress = r / cfg.maxR;
-    const isMajor = i % 5 === 0;
-    const isAccent = i === Math.floor(cfg.count * 0.28) || i === Math.floor(cfg.count * 0.62) || i === Math.floor(cfg.count * 0.86);
-    const isWarm = !isAccent && (i % 7 === 2 || i === Math.floor(cfg.count * 0.45));
-    const tone: 'base' | 'accent' | 'warm' = isAccent ? 'accent' : isWarm ? 'warm' : 'base';
-
-    const width = isAccent ? 2.1 : isMajor ? 1.75 : i % 2 === 0 ? 1.15 : 0.75;
-    const opacity = Number((0.96 - progress * 0.32).toFixed(2));
-    // Occasional hand-carved mokuhanga grain interruptions on outer rings
-    const dash =
-      !isAccent && i > 6 && i % 4 === 3
-        ? `${Math.round(80 + (i * 17) % 140)} ${Math.round(10 + (i * 7) % 18)} ${Math.round(45 + (i * 13) % 90)} ${Math.round(8 + (i * 5) % 14)}`
-        : undefined;
-
-    rings.push({
-      d: buildOrganicRing(cfg.cx, cfg.cy, r, cfg.seed, i),
-      width,
-      tone,
-      opacity,
-      dash,
-      fillBand: i === Math.floor(cfg.count * 0.32) || i === Math.floor(cfg.count * 0.68),
-    });
-  }
-
-  // Organic radial drying checks (cracks) radiating from near the heartwood pith
-  const checkAngles = [0.35, 1.52, 2.74, 4.18, 5.45];
-  const checks = checkAngles.map((angleOffset, idx) => {
-    const a = angleOffset + cfg.seed * 0.55;
-    const startR = 10 + (idx % 3) * 14;
-    const endR = cfg.maxR * (0.48 + (idx % 3) * 0.16);
-    const x1 = (cfg.cx + Math.cos(a) * startR).toFixed(1);
-    const y1 = (cfg.cy + Math.sin(a) * startR).toFixed(1);
-    const mx = (cfg.cx + Math.cos(a + 0.035 * (idx % 2 ? 1 : -1)) * ((startR + endR) * 0.52)).toFixed(1);
-    const my = (cfg.cy + Math.sin(a + 0.035 * (idx % 2 ? 1 : -1)) * ((startR + endR) * 0.52)).toFixed(1);
-    const x2 = (cfg.cx + Math.cos(a - 0.018) * endR).toFixed(1);
-    const y2 = (cfg.cy + Math.sin(a - 0.018) * endR).toFixed(1);
-    return {
-      d: `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`,
-      width: idx % 2 === 0 ? 1.25 : 0.85,
-    };
-  });
-
-  // Outer bark silhouette (thick organic rim enclosing the cross-section)
-  const barkPath = buildOrganicRing(cfg.cx, cfg.cy, cfg.maxR + 4, cfg.seed + 0.3, cfg.count + 2, 96);
-
-  return { rings, checks, barkPath, cx: cfg.cx, cy: cfg.cy, id: cfg.id, cls: cfg.cls };
-}
-
-const trunks = [
-  generateTrunk({ id: 'nenrin-1', cls: 'trunk-hero-right', seed: 1.15, count: 32, cx: 400, cy: 400, maxR: 370 }),
-  generateTrunk({ id: 'nenrin-2', cls: 'trunk-hero-left', seed: 2.85, count: 26, cx: 400, cy: 400, maxR: 350 }),
-  generateTrunk({ id: 'nenrin-3', cls: 'trunk-mid-right', seed: 4.65, count: 30, cx: 400, cy: 400, maxR: 365 }),
-  generateTrunk({ id: 'nenrin-4', cls: 'trunk-lower-left', seed: 6.45, count: 26, cx: 400, cy: 400, maxR: 345 }),
-  generateTrunk({ id: 'nenrin-5', cls: 'trunk-footer-right', seed: 8.2, count: 24, cx: 400, cy: 400, maxR: 335 }),
+const configs: TrunkConfig[] = [
+  { id: 'nenrin-1', cls: 'trunk-top', seed: 1.2, radii: [52, 94, 142, 196, 254, 314, 368], accentIndex: 3 },
+  { id: 'nenrin-2', cls: 'trunk-mid', seed: 3.9, radii: [60, 112, 170, 232, 296, 358], accentIndex: 2 },
+  { id: 'nenrin-3', cls: 'trunk-bottom', seed: 6.5, radii: [56, 108, 164, 224, 288, 350], accentIndex: 3 },
 ];
+
+const trunks = configs.map((cfg) => ({
+  id: cfg.id,
+  cls: cfg.cls,
+  rings: cfg.radii.map((r, i) => ({
+    d: buildOrganicRing(400, 400, r, cfg.seed, i),
+    accent: i === cfg.accentIndex,
+    opacity: Number((0.9 - (i / cfg.radii.length) * 0.4).toFixed(2)),
+  })),
+}));
 ---
 
 <div class="nenrin-layer" aria-hidden="true">
   {trunks.map((t) => (
     <svg class={`trunk ${t.cls}`} viewBox="0 0 800 800" fill="none">
       <defs>
-        <radialGradient id={`heart-${t.id}`} cx="50%" cy="50%" r="50%">
+        <radialGradient id={`glow-${t.id}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="var(--ring-heart-core)" />
-          <stop offset="38%" stop-color="var(--ring-heart-mid)" />
-          <stop offset="72%" stop-color="var(--ring-heart-outer)" />
+          <stop offset="50%" stop-color="var(--ring-heart-mid)" />
           <stop offset="100%" stop-color="transparent" />
         </radialGradient>
       </defs>
 
-      <!-- Warm heartwood-to-sapwood ambient disc for glass refraction -->
-      <circle cx={t.cx} cy={t.cy} r="365" fill={`url(#heart-${t.id})`} />
+      <circle cx="400" cy="400" r="360" fill={`url(#glow-${t.id})`} />
 
-      <!-- Subtle translucent earlywood bands -->
-      {t.rings.filter((r) => r.fillBand).map((ring) => (
-        <path d={ring.d} class="wood-band" />
-      ))}
-
-      <!-- Heartwood pith & organic drying checks -->
-      <circle cx={t.cx} cy={t.cy} r="4.5" class="pith-halo" />
-      <circle cx={t.cx} cy={t.cy} r="2" class="pith" />
-      {t.checks.map((c) => (
-        <path d={c.d} class="check" stroke-width={c.width} />
-      ))}
-
-      <!-- Growth rings (nenrin) -->
       {t.rings.map((ring) => (
         <path
           d={ring.d}
-          class:list={['ring', `tone-${ring.tone}`]}
-          stroke-width={ring.width}
-          stroke-dasharray={ring.dash}
+          class:list={['ring', { accent: ring.accent }]}
           style={`opacity:${ring.opacity}`}
         />
       ))}
-
-      <!-- Outer bark rim -->
-      <path d={t.barkPath} class="bark" />
     </svg>
   ))}
 </div>
@@ -199,76 +112,37 @@ const trunks = [
   .trunk {
     position: absolute;
     height: auto;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 88%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 54%, transparent 88%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 82%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 45%, transparent 82%);
   }
-  .trunk-hero-right {
-    top: -120px;
-    right: -60px;
-    width: clamp(580px, 56vw, 960px);
-  }
-  .trunk-hero-left {
-    top: 320px;
-    left: -140px;
-    width: clamp(500px, 48vw, 800px);
-  }
-  .trunk-mid-right {
-    top: 36%;
+  .trunk-top {
+    top: -140px;
     right: -120px;
-    width: clamp(540px, 52vw, 880px);
+    width: clamp(540px, 54vw, 920px);
   }
-  .trunk-lower-left {
-    top: 64%;
-    left: -120px;
-    width: clamp(520px, 48vw, 820px);
+  .trunk-mid {
+    top: 40%;
+    left: -200px;
+    width: clamp(500px, 48vw, 820px);
   }
-  .trunk-footer-right {
-    bottom: -140px;
-    right: -80px;
-    width: clamp(480px, 44vw, 760px);
-  }
-
-  .wood-band {
-    fill: var(--ring-band-fill);
+  .trunk-bottom {
+    bottom: -160px;
+    right: -140px;
+    width: clamp(460px, 44vw, 760px);
   }
   .ring {
+    stroke: var(--ring-stroke);
+    stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .tone-base {
-    stroke: var(--ring-stroke);
-  }
-  .tone-accent {
+  .ring.accent {
     stroke: var(--ring-accent);
+    stroke-width: 1.5;
   }
-  .tone-warm {
-    stroke: var(--ring-warm);
-  }
-  .bark {
-    stroke: var(--ring-stroke);
-    stroke-width: 2.6;
-    stroke-dasharray: 28 8 64 10 18 6;
-    opacity: 0.45;
-  }
-  .check {
-    stroke: var(--ring-warm);
-    stroke-linecap: round;
-    opacity: 0.55;
-  }
-  .pith-halo {
-    fill: var(--ring-accent);
-    opacity: 0.28;
-  }
-  .pith {
-    fill: var(--ring-accent);
-    opacity: 0.9;
-  }
-
   @media (max-width: 640px) {
-    .trunk-hero-right { top: -80px; right: -120px; width: 460px; }
-    .trunk-hero-left { top: 420px; left: -170px; width: 420px; }
-    .trunk-mid-right { right: -170px; width: 440px; }
-    .trunk-lower-left { left: -170px; width: 420px; }
-    .trunk-footer-right { bottom: -120px; right: -150px; width: 400px; }
+    .trunk-top { top: -100px; right: -140px; width: 440px; }
+    .trunk-mid { left: -180px; width: 400px; }
+    .trunk-bottom { bottom: -120px; right: -140px; width: 380px; }
   }
 </style>
