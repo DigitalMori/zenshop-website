@@ -6,21 +6,26 @@ import { site, url } from '../data/site';
 <section class="hero">
   <div class="container">
     <div class="copy">
-      <h1 data-reveal>Run your shop, online and in store</h1>
-      <p class="lead secondary" data-reveal style="--d:1">
-        Self-hosted open-source e-commerce on FastAPI. Catalog, checkout, point of sale,
-        invoicing, translations and plugins in one back office you own.
-      </p>
-      <div class="actions" data-reveal style="--d:2">
-        <a class="btn btn-primary" href={url('#get-started')}>Get started</a>
-        <a class="btn btn-ghost" href={site.links.repo}>
-          <i class="ti ti-brand-github" aria-hidden="true"></i>
-          View on GitHub
-        </a>
+      <div class="title-col" data-reveal>
+        <span class="eyebrow">Open-source commerce</span>
+        <h1>Run your shop, online and in store</h1>
+      </div>
+      <div class="detail-col" data-reveal style="--d:1">
+        <p class="lead secondary">
+          Self-hosted e-commerce on FastAPI. Catalog, checkout, point of sale,
+          invoicing, translations and plugins in one back office you own.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href={url('#get-started')}>Get started</a>
+          <a class="btn btn-ghost" href={site.links.repo}>
+            <i class="ti ti-brand-github" aria-hidden="true"></i>
+            View on GitHub
+          </a>
+        </div>
       </div>
     </div>
 
-    <div class="stage" data-reveal style="--d:3">
+    <div class="stage" data-reveal style="--d:2">
       <BackofficeMockup />
     </div>
   </div>
@@ -28,21 +33,29 @@ import { site, url } from '../data/site';
 
 <style>
   .hero {
-    padding: 48px 0 64px;
+    padding: 56px 0 72px;
   }
   @media (min-width: 900px) {
-    .hero { padding: 96px 0 80px; }
+    .hero { padding: 104px 0 96px; }
   }
   .copy {
-    max-width: 640px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: end;
+  }
+  @media (min-width: 900px) {
+    .copy {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+    }
   }
   h1 {
-    margin: 0 0 16px;
+    margin: 0;
   }
   .lead {
-    font-size: 18px;
-    line-height: 28px;
-    max-width: 560px;
+    font-size: 16px;
+    line-height: 26px;
     margin: 0 0 24px;
   }
   .actions {
@@ -56,9 +69,9 @@ import { site, url } from '../data/site';
     color: var(--muted);
   }
   .stage {
-    margin-top: 48px;
+    margin-top: 56px;
   }
   @media (min-width: 900px) {
-    .stage { margin-top: 64px; }
+    .stage { margin-top: 72px; }
   }
 </style>

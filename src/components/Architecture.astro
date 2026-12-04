@@ -26,12 +26,12 @@ const pillars = [
   <div class="grid">
     <ol class="layers">
       {layers.map((l, i) => (
-        <li style={`--i:${i}; --d:${i}`} data-reveal>
-          <span class="layer-head">
-            <span class="idx mono">{i + 1}</span>
+        <li data-reveal style={`--d:${i}`}>
+          <span class="idx mono">{i + 1}</span>
+          <div class="layer-body">
             <strong>{l.name}</strong>
-          </span>
-          <span class="secondary">{l.text}</span>
+            <span class="secondary">{l.text}</span>
+          </div>
         </li>
       ))}
     </ol>
@@ -52,39 +52,41 @@ const pillars = [
 <style>
   .grid {
     display: grid;
-    gap: 40px;
+    gap: 48px;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
   @media (min-width: 900px) {
-    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+    .grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; }
   }
   .layers {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 12px;
-  }
-  .layers li {
-    display: grid;
-    gap: 4px;
-    padding: 16px 20px;
-    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-card);
-    margin-left: calc(var(--i) * 12px);
+    background: var(--surface);
+    overflow: hidden;
   }
-  .layer-head {
+  .layers li {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+  .layers li + li {
+    border-top: 1px solid var(--border);
   }
   .idx {
+    flex: none;
+    width: 20px;
     font-size: 12px;
-    line-height: 16px;
+    line-height: 22px;
     color: var(--muted);
-    width: 16px;
+  }
+  .layer-body {
+    display: grid;
+    gap: 4px;
   }
   .layers strong {
     font-size: 15px;
@@ -94,19 +96,18 @@ const pillars = [
   .layers .secondary {
     font-size: 14px;
     line-height: 20px;
-    padding-left: 24px;
   }
   .pillars {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 24px;
+    gap: 28px;
   }
   .pillars li {
     display: flex;
     align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
   }
   .pillars .ti {
     flex: none;
@@ -116,8 +117,5 @@ const pillars = [
     margin-top: 2px;
   }
   .pillars h3 { margin: 0 0 4px; }
-  .pillars p { margin: 0; font-size: 14px; line-height: 20px; }
-  @media (max-width: 520px) {
-    .layers li { margin-left: 0; }
-  }
+  .pillars p { margin: 0; font-size: 14px; line-height: 22px; }
 </style>

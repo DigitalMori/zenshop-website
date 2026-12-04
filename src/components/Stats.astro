@@ -42,31 +42,31 @@ const stats: Stat[] = [
 </section>
 
 <style>
-  .stats { padding: 0 0 80px; }
+  .stats { padding: 0 0 96px; }
   dl {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--border);
-    border-radius: var(--radius-card);
-    background: var(--surface);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
   }
   .stat {
-    padding: 24px 20px;
+    padding: 28px 24px 28px 0;
     text-align: left;
   }
-  .stat + .stat { border-left: 1px solid var(--border); }
+  .stat + .stat {
+    border-left: 1px solid var(--border);
+    padding-left: 24px;
+  }
   dt {
     font-size: 32px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: -0.02em;
     color: var(--text);
     line-height: 1;
   }
   dd {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 20px;
@@ -86,7 +86,9 @@ const stats: Stat[] = [
   }
   @media (max-width: 720px) {
     dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat:nth-child(3) { border-left: 0; }
+    .stat { padding: 20px 16px 20px 0; }
+    .stat + .stat { padding-left: 16px; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
     .stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
   }
 </style>

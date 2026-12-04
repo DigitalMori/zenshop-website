@@ -6,6 +6,7 @@ import { site } from '../data/site';
   <div class="container">
     <div class="box" data-reveal>
       <div class="copy">
+        <span class="eyebrow">Open source</span>
         <h2>Your store, your code, your data</h2>
         <p class="secondary">ZenShop is free software. Star it, try it, or help build it.</p>
       </div>
@@ -21,25 +22,25 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .cta { padding: 80px 0 0; }
+  .cta { padding: 96px 0 0; }
   .box {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 24px 32px;
+    gap: 28px 40px;
     background: var(--surface);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border);
     border-radius: var(--radius-panel);
-    padding: 32px;
+    padding: 36px 28px;
     box-shadow: var(--shadow-sm);
   }
   @media (min-width: 900px) {
-    .box { padding: 40px 48px; }
+    .box { padding: 56px; }
   }
   .copy { max-width: 520px; }
   h2 { margin: 0 0 8px; }
-  p { margin: 0; font-size: 15px; line-height: 22px; }
+  p { margin: 0; font-size: 15px; line-height: 24px; }
   .actions {
     display: flex;
     flex-wrap: wrap;

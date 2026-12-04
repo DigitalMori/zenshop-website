@@ -1,45 +1,46 @@
 /*
- * Design tokens derived from ZenShop's base theme (#020617, #f8fafc, #32c6a5):
- * quiet matte-slate neutral ramp, three text roles, hairline borders, one jade accent.
+ * Zen-inspired design tokens for ZenShop:
+ * Sumi-ink dark mode, Washi-paper light mode, ZenShop moss-jade accent (#32c6a5),
+ * Shoji hairline partitions, and generous Ma (breathing space).
  */
 :root {
-  --zen-bg: #070b14;
-  --zen-text: #f1f5f9;
+  --zen-bg: #0c0e0d;
+  --zen-text: #f2f0eb;
   --zen-accent: #32c6a5;
 
   --bg: var(--zen-bg);
-  --surface-deep: #04070e;
-  --surface: #0e1422;
-  --surface-2: #151c2d;
+  --surface-deep: #090b0a;
+  --surface: #131614;
+  --surface-2: #1b1f1c;
 
   --text: var(--zen-text);
-  --text-2: #a3aec2;
-  --muted: #8893ab;
+  --text-2: #b5b2a8;
+  --muted: #8f8c82;
 
-  --border: rgba(241, 245, 249, 0.08);
-  --border-strong: rgba(241, 245, 249, 0.14);
+  --border: rgba(242, 240, 235, 0.08);
+  --border-strong: rgba(242, 240, 235, 0.16);
 
   --accent: var(--zen-accent);
   --accent-text: var(--zen-accent);
   --accent-strong: #4ad4b5;
-  --accent-soft: rgba(50, 198, 165, 0.12);
-  --on-accent: #04201a;
+  --accent-soft: rgba(50, 198, 165, 0.11);
+  --on-accent: #071e18;
 
-  --code-bg: #0b101c;
-  --code-text: #e2e8f0;
+  --code-bg: #101311;
+  --code-text: #e6e4de;
 
-  --radius-panel: 16px;
-  --radius-card: 12px;
-  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-card: 8px;
+  --radius-control: 6px;
   --radius-xs: 4px;
 
   --shadow-sm: none;
   --shadow-panel: none;
-  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --highlight-top: inset 0 1px 0 rgba(242, 240, 235, 0.06);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-enter: 360ms;
+  --dur-fast: 200ms;
+  --dur-enter: 480ms;
 
   --max: 1152px;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -49,26 +50,26 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f6f8fb;
-    --surface-deep: #edf1f7;
-    --surface: #ffffff;
-    --surface-2: #eef2f7;
+    --bg: #f6f4ef;
+    --surface-deep: #eeebe4;
+    --surface: #fbfaf7;
+    --surface-2: #e7e3da;
 
-    --text: #0b1220;
-    --text-2: #475569;
-    --muted: #526075;
+    --text: #191a19;
+    --text-2: #4d4c47;
+    --muted: #5c5b55;
 
-    --border: rgba(11, 18, 32, 0.08);
-    --border-strong: rgba(11, 18, 32, 0.14);
+    --border: rgba(25, 26, 25, 0.09);
+    --border-strong: rgba(25, 26, 25, 0.18);
 
-    --accent-text: #0d7a63;
+    --accent-text: #0f7660;
     --accent-strong: #26b091;
-    --accent-soft: rgba(13, 122, 99, 0.1);
-    --on-accent: #04201a;
+    --accent-soft: rgba(15, 118, 96, 0.09);
+    --on-accent: #071e18;
 
-    --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.05);
-    --shadow-panel: 0 8px 24px rgba(11, 18, 32, 0.06);
-    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --shadow-sm: 0 1px 2px rgba(25, 26, 25, 0.04);
+    --shadow-panel: 0 8px 24px rgba(25, 26, 25, 0.05);
+    --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
     color-scheme: light;
   }
 }
@@ -84,7 +85,7 @@ body {
   font-family: var(--font);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -125,15 +126,15 @@ body {
 
 h1, h2, h3 { margin: 0 0 12px; color: var(--text); }
 h1 {
-  font-size: clamp(36px, 4.5vw + 16px, 56px);
-  font-weight: 500;
-  line-height: 1.06;
+  font-size: clamp(36px, 4.4vw + 16px, 56px);
+  font-weight: 400;
+  line-height: 1.08;
   letter-spacing: -0.03em;
 }
 h2 {
   font-size: clamp(28px, 2.2vw + 14px, 36px);
-  font-weight: 500;
-  line-height: 1.15;
+  font-weight: 400;
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 h3 {
@@ -171,14 +172,23 @@ code {
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--muted);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: var(--border-strong);
 }
 
 .status-dot {
@@ -223,13 +233,12 @@ code {
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   border-color: var(--border-strong);
   color: var(--text);
-  box-shadow: var(--shadow-sm);
 }
 .btn-ghost:hover {
-  background: var(--surface-2);
+  background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
 }
@@ -250,14 +259,14 @@ code {
   border-radius: var(--radius-xs);
 }
 
-/* Single restrained entrance on scroll (content stays visible without JS). */
+/* Single calm entrance on scroll (content stays visible without JS). */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
   transition:
     opacity var(--dur-enter) var(--ease),
     transform var(--dur-enter) var(--ease);
-  transition-delay: calc(var(--d, 0) * 48ms);
+  transition-delay: calc(var(--d, 0) * 56ms);
 }
 .js [data-reveal].is-visible {
   opacity: 1;

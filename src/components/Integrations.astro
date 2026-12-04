@@ -1,5 +1,5 @@
 ---
-/** Static, scannable grid of the services and technologies ZenShop works with. */
+/** Shoji-lattice grid of the services and technologies ZenShop works with. */
 import Section from './Section.astro';
 import { integrations } from '../data/integrations';
 ---
@@ -10,7 +10,7 @@ import { integrations } from '../data/integrations';
   title="Works with the tools you already use"
   intro="Core support for payments, translation, databases and reverse proxies, extended with optional plugins."
 >
-  <ul class="grid">
+  <ul class="lattice">
     {integrations.map((item) => (
       <li>
         <span class="name">
@@ -24,23 +24,25 @@ import { integrations } from '../data/integrations';
 </Section>
 
 <style>
-  .grid {
+  .lattice {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(216px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
   }
   li {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    height: 44px;
-    padding: 0 12px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
+    height: 48px;
+    padding: 0 16px;
     background: var(--surface);
     font-size: 14px;
     color: var(--text);
@@ -48,7 +50,7 @@ import { integrations } from '../data/integrations';
   .name {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
