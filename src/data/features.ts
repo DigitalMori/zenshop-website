@@ -116,7 +116,7 @@ export const featureGroups: FeatureGroup[] = [
   },
   {
     id: 'ai',
-    icon: 'sparkles',
+    icon: 'terminal-2',
     title: 'AI and automation',
     summary: 'An assistant for your staff and an open door for AI agents.',
     items: [

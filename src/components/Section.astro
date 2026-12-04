@@ -15,15 +15,22 @@ const { id, eyebrow, title, intro, tone = 'plain' } = Astro.props;
     <header class="head" data-reveal>
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h2>{title}</h2>
-      {intro && <p class="muted intro">{intro}</p>}
+      {intro && <p class="secondary intro">{intro}</p>}
     </header>
     <slot />
   </div>
 </section>
 
 <style>
-  .section { padding: clamp(3rem, 6vw, 5.5rem) 0; scroll-margin-top: 64px; }
-  .tinted { background: var(--surface-2); }
-  .head { max-width: 680px; margin-bottom: 2.5rem; }
-  .intro { font-size: 1.1rem; }
+  .section {
+    padding: 80px 0;
+    scroll-margin-top: 64px;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 900px) {
+    .section { padding: 96px 0; }
+  }
+  .tinted { background: var(--surface-deep); }
+  .head { max-width: 600px; margin-bottom: 40px; }
+  .intro { font-size: 16px; line-height: 1.55; margin: 0; }
 </style>

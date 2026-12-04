@@ -1,7 +1,6 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ScrollProgress from '../components/ScrollProgress.astro';
 import { site, url } from '../data/site';
 import '../styles/global.css';
 
@@ -26,8 +25,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={url('favicon.png')} />
     <link rel="apple-touch-icon" href={url('favicon.png')} />
-    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
     <meta property="og:image" content={new URL(url('favicon.png'), Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -41,7 +40,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     />
   </head>
   <body>
-    <ScrollProgress />
     <Header />
     <main>
       <slot />
@@ -49,9 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <script>
       import { initReveal } from '../scripts/reveal';
-      import { initCountUp } from '../scripts/countUp';
       initReveal();
-      initCountUp();
     </script>
   </body>
 </html>

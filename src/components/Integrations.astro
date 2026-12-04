@@ -1,55 +1,69 @@
 ---
-/** Auto-scrolling strip of the services ZenShop works with (static, wrapped list when motion is reduced). */
+/** Static, scannable grid of the services and technologies ZenShop works with. */
+import Section from './Section.astro';
 import { integrations } from '../data/integrations';
-
-const half = Math.ceil(integrations.length / 2);
-const rows = [integrations.slice(0, half), integrations.slice(half)];
 ---
 
-<section class="integrations" aria-labelledby="integrations-title">
-  <div class="container head" data-reveal>
-    <span class="eyebrow">Integrations</span>
-    <h2 id="integrations-title">Works with the tools you already use</h2>
-  </div>
-  {rows.map((row, r) => (
-    <div class:list={['marquee', { reverse: r === 1 }]} data-reveal style={`--d:${r + 1}`}>
-      <ul class="track">
-        {[...row, ...row].map((item, i) => (
-          <li aria-hidden={i >= row.length ? 'true' : undefined}>
-            <i class={`ti ti-${item.icon}`} aria-hidden="true"></i>{item.name}
-            {item.plugin && <span class="tag">plugin</span>}
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
-</section>
+<Section
+  id="integrations"
+  eyebrow="Integrations"
+  title="Works with the tools you already use"
+  intro="Core support for payments, translation, databases and reverse proxies, extended with optional plugins."
+>
+  <ul class="grid">
+    {integrations.map((item) => (
+      <li>
+        <span class="name">
+          <i class={`ti ti-${item.icon}`} aria-hidden="true"></i>
+          <span>{item.name}</span>
+        </span>
+        {item.plugin && <span class="tag mono">plugin</span>}
+      </li>
+    ))}
+  </ul>
+</Section>
 
 <style>
-  .integrations { padding: clamp(4rem, 8vw, 6rem) 0; overflow: clip; }
-  .head { text-align: center; margin-bottom: 2.5rem; }
-  .marquee {
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
   }
-  .marquee + .marquee { margin-top: 0.85rem; }
-  .track {
-    list-style: none; margin: 0; padding: 0; display: flex; gap: 0.85rem; width: max-content;
-    animation: slide 45s linear infinite;
-  }
-  .reverse .track { animation-direction: reverse; animation-duration: 55s; }
-  .marquee:hover .track { animation-play-state: paused; }
   li {
-    display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
-    padding: 0.75rem 1.15rem; border: 1px solid var(--border); border-radius: var(--radius);
-    background: var(--surface); font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--text);
   }
-  li .ti { font-size: 1.3rem; color: var(--accent-text); }
-  .tag { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.45rem; }
-  @keyframes slide { to { transform: translateX(calc(-50% - 0.425rem)); } }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee { mask-image: none; -webkit-mask-image: none; }
-    .track { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
-    .track li[aria-hidden='true'] { display: none; }
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  li .ti {
+    width: 18px;
+    font-size: 16px;
+    color: var(--muted);
+    flex: none;
+  }
+  .tag {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--muted);
+    flex: none;
   }
 </style>

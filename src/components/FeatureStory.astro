@@ -6,16 +6,15 @@
 import { featureGroups } from '../data/features';
 import { url } from '../data/site';
 
-const total = String(featureGroups.length).padStart(2, '0');
-const pad = (i: number) => String(i + 1).padStart(2, '0');
+const total = featureGroups.length;
 ---
 
 <section id="story" class="story">
   <div class="container">
     <header class="head" data-reveal>
       <span class="eyebrow">Features</span>
-      <h2>Everything a modern shop needs</h2>
-      <p class="muted">Scroll through the platform, one area at a time.</p>
+      <h2>Ten modules, one back office</h2>
+      <p class="secondary">Scroll through the platform, one area at a time</p>
     </header>
 
     <div class="layout">
@@ -25,12 +24,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
             <div class:list={['panel', { active: i === 0 }]} data-panel={i}>
               <div class="panel-top">
                 <span class="icon"><i class={`ti ti-${g.icon}`}></i></span>
-                <span class="count">{pad(i)} <span>/ {total}</span></span>
+                <span class="count mono">{i + 1} <span>/ {total}</span></span>
               </div>
               <h3>{g.title}</h3>
-              <p class="summary">{g.summary}</p>
+              <p class="summary secondary">{g.summary}</p>
               <ul class="chips">
-                {g.items.map((item, j) => <li style={`--j:${j}`}><i class="ti ti-check"></i>{item.title}</li>)}
+                {g.items.map((item) => <li>{item.title}</li>)}
               </ul>
             </div>
           ))}
@@ -41,13 +40,16 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <ol class="steps">
         {featureGroups.map((g, i) => (
           <li class:list={['step', { active: i === 0 }]} data-step={i}>
-            <span class="num">{pad(i)}</span>
+            <span class="num mono">{i + 1} / {total}</span>
             <h3><i class={`ti ti-${g.icon}`} aria-hidden="true"></i>{g.title}</h3>
-            <p class="muted">{g.summary}</p>
+            <p class="secondary">{g.summary}</p>
             <ul class="chips inline">
-              {g.items.map((item) => <li><i class="ti ti-check" aria-hidden="true"></i>{item.title}</li>)}
+              {g.items.map((item) => <li>{item.title}</li>)}
             </ul>
-            <a class="more" href={url(`features/#${g.id}`)}>Explore {g.title.toLowerCase()} <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+            <a class="more" href={url(`features/#${g.id}`)}>
+              Explore {g.title.toLowerCase()}
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </a>
           </li>
         ))}
       </ol>
@@ -56,73 +58,185 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
 </section>
 
 <style>
-  .story { padding: clamp(4rem, 8vw, 7rem) 0 2rem; scroll-margin-top: 64px; }
-  .head { max-width: 680px; margin-bottom: 3rem; }
-  .head p { font-size: 1.1rem; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .story {
+    padding: 80px 0 48px;
+    scroll-margin-top: 64px;
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 900px) {
+    .story { padding: 96px 0 48px; }
+  }
+  .head { max-width: 600px; margin-bottom: 40px; }
+  .head p { font-size: 16px; margin: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .stage { display: none; }
 
-  .step { padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  .num { font-size: 0.8rem; font-weight: 650; color: var(--accent-text); letter-spacing: 0.08em; }
-  .step h3 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.35rem; margin: 0.35rem 0 0.5rem; }
-  .step h3 .ti { color: var(--accent-text); }
-  .more { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; text-decoration: none; margin-top: 0.75rem; }
-
-  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chips li {
-    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem;
-    border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font-size: 0.85rem;
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .step {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
   }
-  .chips .ti { color: var(--accent-text); }
+  .num {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .step h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+  }
+  .step h3 .ti {
+    width: 20px;
+    font-size: 18px;
+    color: var(--muted);
+    flex: none;
+  }
+  .step p { margin: 0 0 16px; font-size: 15px; }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: 16px;
+  }
+  .more .ti { font-size: 16px; }
+
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    background: var(--bg);
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 20px;
+  }
 
   @media (min-width: 900px) {
-    .layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; }
+    .layout {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 64px;
+    }
     .stage { display: block; }
     .frame {
-      position: sticky; top: calc(50vh - 230px); height: 460px;
-      border: 1px solid var(--border-strong); border-radius: calc(var(--radius) + 6px);
-      background:
-        radial-gradient(80% 60% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-        var(--surface);
-      box-shadow: var(--shadow); overflow: hidden;
+      position: sticky;
+      top: calc(50vh - 216px);
+      height: 432px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-panel);
+      background: var(--surface);
+      box-shadow: var(--shadow-panel);
+      overflow: hidden;
     }
     .panel {
-      position: absolute; inset: 0; padding: 2.25rem; display: flex; flex-direction: column; gap: 1rem;
-      opacity: 0; transform: translateY(24px) scale(0.98); pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition:
+        opacity var(--dur-enter) var(--ease),
+        transform var(--dur-enter) var(--ease);
     }
     .panel.active { opacity: 1; transform: none; }
-    .panel-top { display: flex; justify-content: space-between; align-items: center; }
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .panel .icon {
-      display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px;
-      background: var(--accent); color: var(--on-accent); font-size: 2rem;
-      box-shadow: 0 10px 40px -10px var(--accent);
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-control);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
     }
-    .count { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .count span { color: var(--muted); font-size: 1rem; }
-    .panel h3 { font-size: 2rem; letter-spacing: -0.03em; margin: 0.5rem 0 0; }
-    .summary { color: var(--muted); font-size: 1.05rem; margin: 0 0 0.5rem; max-width: 460px; }
-    .panel .chips li {
-      opacity: 0; transform: translateY(8px);
-      transition: opacity 0.4s ease, transform 0.4s ease; transition-delay: calc(0.1s + var(--j) * 45ms);
+    .panel .icon .ti { font-size: 18px; }
+    .count {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text);
     }
-    .panel.active .chips li { opacity: 1; transform: none; }
-    .rail { position: absolute; left: 2.25rem; right: 2.25rem; bottom: 1.5rem; height: 3px; border-radius: 3px; background: var(--border); }
+    .count span { color: var(--muted); }
+    .panel h3 {
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 8px 0 0;
+    }
+    .summary {
+      font-size: 15px;
+      line-height: 22px;
+      margin: 0 0 8px;
+      max-width: 440px;
+    }
+    .rail {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 24px;
+      height: 2px;
+      background: var(--border);
+      overflow: hidden;
+    }
     .rail-fill {
-      display: block; height: 100%; border-radius: inherit; background: var(--accent);
-      width: calc((var(--active, 0) + 1) / var(--total, 1) * 100%); transition: width 0.45s ease;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(calc((var(--active, 0) + 1) / var(--total, 1)));
+      transition: transform var(--dur-enter) var(--ease);
     }
 
     .steps { gap: 0; }
     .step {
-      min-height: 62vh; display: flex; flex-direction: column; justify-content: center;
-      border: 0; border-radius: 0; background: none; padding: 0 0 0 1.75rem; border-left: 2px solid var(--border);
-      opacity: 0.35; transition: opacity 0.35s ease, border-color 0.35s ease;
+      min-height: 52vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      padding: 24px 0 24px 24px;
+      border-left: 2px solid var(--border);
+      opacity: 0.45;
+      transition:
+        opacity var(--dur-enter) var(--ease),
+        border-color var(--dur-enter) var(--ease);
     }
-    .step.active { opacity: 1; border-left-color: var(--accent); }
-    .step h3 { font-size: 1.75rem; }
-    .step .muted { font-size: 1.1rem; max-width: 420px; }
+    .step.active {
+      opacity: 1;
+      border-left-color: var(--accent);
+    }
+    .step h3 { font-size: 22px; }
+    .step p { max-width: 420px; margin-bottom: 0; }
     .chips.inline { display: none; }
   }
 </style>

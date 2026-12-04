@@ -19,16 +19,19 @@ const pillars = [
 <Section
   id="architecture"
   eyebrow="Under the hood"
-  title="Clean architecture you can read"
-  intro="ZenShop is built on FastAPI with a strict layered design, so adding a feature means adding code, not rewriting it."
+  title="Layered architecture you can read"
+  intro="ZenShop is built on FastAPI with strict layer boundaries, so adding a feature means adding code, not rewriting it."
   tone="tinted"
 >
   <div class="grid">
     <ol class="layers">
       {layers.map((l, i) => (
         <li style={`--i:${i}; --d:${i}`} data-reveal>
-          <strong>{l.name}</strong>
-          <span class="muted">{l.text}</span>
+          <span class="layer-head">
+            <span class="idx mono">{i + 1}</span>
+            <strong>{l.name}</strong>
+          </span>
+          <span class="secondary">{l.text}</span>
         </li>
       ))}
     </ol>
@@ -36,7 +39,10 @@ const pillars = [
       {pillars.map((p, i) => (
         <li data-reveal style={`--d:${i + 1}`}>
           <i class={`ti ti-${p.icon}`} aria-hidden="true"></i>
-          <div><h3>{p.title}</h3><p class="muted">{p.text}</p></div>
+          <div>
+            <h3>{p.title}</h3>
+            <p class="secondary">{p.text}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -44,19 +50,74 @@ const pillars = [
 </Section>
 
 <style>
-  .grid { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-  .layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
-  .layers li {
-    display: grid; gap: 0.15rem; padding: 1rem 1.25rem;
-    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
-    border-radius: 10px; margin-left: calc(var(--i) * 12px);
+  .grid {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
-  .layers .muted { font-size: 0.92rem; }
-  .pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
-  .pillars li { display: flex; gap: 1rem; }
-  .pillars .ti { flex: none; font-size: 1.5rem; color: var(--accent-text); margin-top: 0.1rem; }
-  .pillars p { margin: 0; font-size: 0.95rem; }
-  h3 { margin-bottom: 0.2rem; }
-  @media (max-width: 520px) { .layers li { margin-left: 0; } }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  }
+  .layers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .layers li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    margin-left: calc(var(--i) * 12px);
+  }
+  .layer-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .idx {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    width: 16px;
+  }
+  .layers strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .layers .secondary {
+    font-size: 14px;
+    line-height: 20px;
+    padding-left: 24px;
+  }
+  .pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .pillars li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .pillars .ti {
+    flex: none;
+    width: 20px;
+    font-size: 18px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .pillars h3 { margin: 0 0 4px; }
+  .pillars p { margin: 0; font-size: 14px; line-height: 20px; }
+  @media (max-width: 520px) {
+    .layers li { margin-left: 0; }
+  }
 </style>

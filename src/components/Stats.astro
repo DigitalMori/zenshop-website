@@ -18,18 +18,18 @@ const pluginStat: Stat = workshop
 
 const stats: Stat[] = [
   { value: featureGroups.reduce((n, g) => n + g.items.length, 0), suffix: '', label: 'features in one platform' },
-  { value: featureGroups.length, suffix: '', label: 'areas, from catalog to operations' },
+  { value: featureGroups.length, suffix: '', label: 'modules from catalog to operations' },
   pluginStat,
-  { value: 0, suffix: 's', label: 'downtime when you update' },
+  { value: 0, suffix: 's', label: 'downtime during updates' },
 ];
 ---
 
-<section class="stats">
+<section class="stats" aria-label="Platform overview">
   <div class="container">
     <dl>
       {stats.map((s, i) => (
         <div class="stat" data-reveal style={`--d:${i}`}>
-          <dt><span data-count={s.value}>{s.value}</span>{s.suffix}</dt>
+          <dt class="mono">{s.value}{s.suffix}</dt>
           <dd>
             {s.href
               ? <a href={s.href}>{s.label} <i class="ti ti-arrow-up-right" aria-hidden="true"></i></a>
@@ -42,17 +42,48 @@ const stats: Stat[] = [
 </section>
 
 <style>
-  .stats { padding: 1rem 0 0; }
+  .stats { padding: 0 0 80px; }
   dl {
-    margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
-  .stat { padding: 1.5rem 1.25rem; text-align: center; }
+  .stat {
+    padding: 24px 20px;
+    text-align: left;
+  }
   .stat + .stat { border-left: 1px solid var(--border); }
-  dt { font-size: clamp(2rem, 3vw + 1rem, 2.8rem); font-weight: 650; letter-spacing: -0.03em; color: var(--accent-text); font-variant-numeric: tabular-nums; line-height: 1.1; }
-  dd { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
-  dd a { color: inherit; text-decoration: none; border-bottom: 1px dashed var(--border-strong); }
-  dd a:hover { color: var(--accent-text); border-bottom-color: var(--accent); }
+  dt {
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1;
+  }
+  dd {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  dd a {
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  dd a:hover {
+    color: var(--text);
+    border-bottom-color: var(--text-2);
+  }
+  dd .ti {
+    font-size: 14px;
+    vertical-align: -2px;
+  }
   @media (max-width: 720px) {
     dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stat:nth-child(3) { border-left: 0; }

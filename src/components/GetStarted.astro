@@ -27,17 +27,22 @@ const notes = [
   <div class="grid">
     <div class="terminal" data-reveal>
       <div class="bar">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="title">bash</span>
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="title mono">bash</span>
         <button type="button" class="copy" data-copy={commands} aria-label="Copy the commands">
           <i class="ti ti-copy" aria-hidden="true"></i><span>Copy</span>
         </button>
       </div>
-      <pre class="code" aria-label="Installation commands"><code>{commands.split('\n').map((line) => <span class="line"><span class="prompt">$</span>{line}</span>)}</code></pre>
+      <pre class="code" aria-label="Installation commands"><code>{commands.split('\n').map((line) => <span class="line"><span class="prompt" aria-hidden="true">$</span>{line}</span>)}</code></pre>
     </div>
-    <ul class="notes">
-      {notes.map((n, i) => <li data-reveal style={`--d:${i + 1}`}><i class="ti ti-circle-check" aria-hidden="true"></i><span>{n}</span></li>)}
-    </ul>
+    <ol class="notes">
+      {notes.map((n, i) => (
+        <li data-reveal style={`--d:${i + 1}`}>
+          <span class="num mono">{i + 1}</span>
+          <span class="secondary">{n}</span>
+        </li>
+      ))}
+    </ol>
   </div>
 </Section>
 
@@ -57,26 +62,99 @@ const notes = [
 </script>
 
 <style>
-  .grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
-  @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
+  .grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; }
+  }
   .terminal {
-    background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: var(--radius);
-    overflow: hidden; box-shadow: var(--shadow), 0 0 80px -40px var(--accent);
+    background: var(--code-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
   }
-  .bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 12px 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
   .dots { display: flex; gap: 6px; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 0.18); }
-  .title { flex: 1; text-align: center; color: rgb(255 255 255 / 0.45); font-size: 0.78rem; }
-  .copy {
-    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.25rem 0.6rem; border-radius: 6px;
-    background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.1); color: var(--code-text);
-    font: inherit; font-size: 0.78rem; cursor: pointer;
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
   }
-  .copy:hover { border-color: #32c6a5; color: #32c6a5; }
-  .code { margin: 0; color: var(--code-text); padding: 1.1rem 1.25rem 1.3rem; overflow-x: auto; font-size: 0.875rem; line-height: 1.8; }
+  .title {
+    flex: 1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+  }
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--code-text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+  .copy .ti { font-size: 14px; }
+  .copy:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .code {
+    margin: 0;
+    color: var(--code-text);
+    padding: 16px 20px 20px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.75;
+  }
   .line { display: block; }
-  .prompt { color: #32c6a5; margin-right: 0.75rem; user-select: none; }
-  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
-  .notes li { display: flex; gap: 0.6rem; }
-  .notes .ti { color: var(--accent-text); font-size: 1.2rem; flex: none; margin-top: 0.15rem; }
+  .prompt {
+    color: var(--accent);
+    margin-right: 12px;
+    user-select: none;
+  }
+  .notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .notes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .num {
+    flex: none;
+    width: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--muted);
+  }
 </style>

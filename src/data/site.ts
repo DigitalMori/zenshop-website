@@ -3,7 +3,7 @@ const repo = 'https://github.com/DigitalMori/ZenShop';
 
 export const site = {
   name: 'ZenShop',
-  tagline: 'Open-source e-commerce, built to stay yours.',
+  tagline: 'Open-source e-commerce, built to stay yours',
   description:
     'ZenShop is an open-source, self-hosted e-commerce platform built with FastAPI: catalog, checkout, point of sale, invoicing, translations, plugins and zero-downtime updates in one place.',
   license: 'AGPL-3.0',

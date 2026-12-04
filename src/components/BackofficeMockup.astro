@@ -1,5 +1,5 @@
 ---
-/** Illustrative, non-interactive sketch of the ZenShop back office. */
+/** Illustrative, non-interactive preview of the ZenShop back-office ledger. */
 import { url } from '../data/site';
 
 const menu = [
@@ -12,51 +12,112 @@ const menu = [
   { icon: 'layout-dashboard', label: 'Storefront' },
   { icon: 'puzzle', label: 'Plugins' },
 ];
+
 const stats = [
-  { label: 'Revenue today', value: '€ 4,280', trend: '+12%' },
-  { label: 'Orders', value: '48', trend: '+8%' },
-  { label: 'In-store sales', value: '17', trend: '+3%' },
+  { label: 'Revenue today', value: '€4,280', delta: '+12% vs yesterday' },
+  { label: 'Orders', value: '48', delta: '+8% vs yesterday' },
+  { label: 'In-store sales', value: '17', delta: '+3% vs yesterday' },
 ];
-const bars = [38, 52, 44, 66, 58, 80, 72, 90, 64, 84, 76, 96];
+
+const bars = [
+  { day: '1', pct: 38 },
+  { day: '2', pct: 52 },
+  { day: '3', pct: 44 },
+  { day: '4', pct: 66 },
+  { day: '5', pct: 58 },
+  { day: '6', pct: 78 },
+  { day: '7', pct: 70 },
+  { day: '8', pct: 86 },
+  { day: '9', pct: 64 },
+  { day: '10', pct: 82 },
+  { day: '11', pct: 74 },
+  { day: '12', pct: 96, today: true },
+];
+
 const orders = [
-  { id: '#1043', who: 'Giulia R.', channel: 'Online', status: 'Paid' },
-  { id: '#1042', who: 'Marco B.', channel: 'POS', status: 'Paid' },
-  { id: '#1041', who: 'Anna K.', channel: 'Online', status: 'Shipped' },
+  { id: '#1043', customer: 'Giulia Rossi', channel: 'Online', total: '€184', status: 'Paid', live: true },
+  { id: '#1042', customer: 'Marco Bianchi', channel: 'POS', total: '€62', status: 'Paid', live: true },
+  { id: '#1041', customer: 'Anna Kowalski', channel: 'Online', total: '€240', status: 'Shipped', live: false },
 ];
 ---
 
-<figure class="mock" aria-label="Illustration of the ZenShop back office">
+<figure class="mock" aria-label="Preview of the ZenShop back office">
   <div class="chrome">
-    <span class="dots"><i></i><i></i><i></i></span>
-    <span class="address"><i class="ti ti-lock" aria-hidden="true"></i> shop.example.com/backoffice</span>
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="address mono">shop.example.com/backoffice</span>
+    <span class="live mono"><span class="status-dot" aria-hidden="true"></span>Store live</span>
   </div>
   <div class="body">
-    <aside>
-      <img class="mark" src={url('favicon.png')} alt="" width="22" height="21" />
-      {menu.map((m) => (
-        <div class:list={['item', { active: m.active }]}>
-          <i class={`ti ti-${m.icon}`} aria-hidden="true"></i><span>{m.label}</span>
-        </div>
-      ))}
+    <aside aria-label="Back-office navigation preview">
+      <div class="brand-row">
+        <img class="mark" src={url('favicon.png')} alt="" width="20" height="20" />
+        <span class="store-name">ZenShop</span>
+      </div>
+      <div class="nav-list">
+        {menu.map((m) => (
+          <div class:list={['item', { active: m.active }]}>
+            <i class={`ti ti-${m.icon}`} aria-hidden="true"></i>
+            <span>{m.label}</span>
+          </div>
+        ))}
+      </div>
     </aside>
+
     <div class="panel">
       <div class="stats">
         {stats.map((s) => (
           <div class="stat">
-            <small>{s.label}</small>
-            <strong>{s.value}</strong>
-            <em>{s.trend}</em>
+            <span class="stat-label">{s.label}</span>
+            <strong class="stat-value mono">{s.value}</strong>
+            <span class="stat-delta">{s.delta}</span>
           </div>
         ))}
       </div>
+
       <div class="chart">
-        <small>Sales, last 12 days</small>
-        <div class="bars">{bars.map((h, i) => <span style={`--h:${h}%; --i:${i}`}></span>)}</div>
+        <div class="chart-head">
+          <span class="chart-title">Sales, last 12 days</span>
+          <span class="chart-meta mono">€41,920 total</span>
+        </div>
+        <div class="plot">
+          <div class="grid-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="bars">
+            {bars.map((b) => (
+              <div class="bar-col">
+                <div class="bar-track">
+                  <span class:list={['bar', { today: b.today }]} style={`height:${b.pct}%`}></span>
+                </div>
+                <span class="day mono">{b.day}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <div class="table">
+
+      <div class="table" role="table" aria-label="Recent orders preview">
+        <div class="row row-head" role="row">
+          <span role="columnheader">Order</span>
+          <span class="col-customer" role="columnheader">Customer</span>
+          <span role="columnheader">Channel</span>
+          <span class="col-total" role="columnheader">Total</span>
+          <span class="col-status" role="columnheader">Status</span>
+        </div>
         {orders.map((o) => (
-          <div class="row">
-            <span>{o.id}</span><span class="who">{o.who}</span><span class="muted">{o.channel}</span><span class="pill">{o.status}</span>
+          <div class="row" role="row">
+            <span class="mono" role="cell">{o.id}</span>
+            <span class="col-customer" role="cell">{o.customer}</span>
+            <span class="muted" role="cell">{o.channel}</span>
+            <span class="col-total mono" role="cell">{o.total}</span>
+            <span class="col-status" role="cell">
+              <span class:list={['status-text', { live: o.live }]}>
+                {o.live && <span class="status-dot" aria-hidden="true"></span>}
+                {o.status}
+              </span>
+            </span>
           </div>
         ))}
       </div>
@@ -66,52 +127,260 @@ const orders = [
 
 <style>
   .mock {
-    margin: 0; background: var(--surface); border: 1px solid var(--border-strong);
-    border-radius: calc(var(--radius) + 4px); overflow: hidden; font-size: 0.85rem; text-align: left;
-    box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.45), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
-      0 0 120px -30px color-mix(in srgb, var(--accent) 45%, transparent);
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    font-size: 13px;
+    text-align: left;
+    box-shadow: var(--shadow-panel);
   }
-  .chrome { display: flex; align-items: center; gap: 1rem; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 40px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-deep);
+  }
   .dots { display: flex; gap: 6px; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
   .address {
-    flex: 1; max-width: 360px; margin: 0 auto; padding: 3px 10px; border-radius: 6px;
-    background: var(--bg); color: var(--muted); font-size: 0.75rem; text-align: center;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .body { display: grid; grid-template-columns: 180px minmax(0, 1fr); }
-  aside { border-right: 1px solid var(--border); padding: 12px 10px; display: grid; align-content: start; gap: 2px; }
-  .mark { margin: 2px 8px 12px; }
-  .item { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
-  .item.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
-  .panel { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .stat { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
-  .stat small, .chart small { color: var(--muted); font-size: 0.72rem; }
-  .stat strong { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .stat em { font-style: normal; color: var(--accent-text); font-size: 0.72rem; font-weight: 600; }
-  .chart { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-  .bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; margin-top: 8px; }
-  .bars span {
-    flex: 1; height: var(--h); border-radius: 3px 3px 0 0;
-    background: linear-gradient(to top, color-mix(in srgb, var(--accent) 35%, transparent), var(--accent));
-    transform-origin: bottom; animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(0.4s + var(--i) * 50ms);
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
   }
-  @keyframes rise { from { transform: scaleY(0); } }
-  .table { border: 1px solid var(--border); border-radius: 8px; }
-  .row { display: grid; grid-template-columns: 0.8fr 1.2fr 1fr auto; gap: 8px; align-items: center; padding: 9px 12px; }
-  .row + .row { border-top: 1px solid var(--border); }
-  .pill { background: var(--accent-soft); color: var(--accent-text); padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
-  @media (max-width: 640px) {
-    .body { grid-template-columns: 46px minmax(0, 1fr); }
-    aside { padding: 10px 6px; }
-    .mark { margin: 2px auto 10px; }
-    .item span { display: none; }
-    .item { justify-content: center; padding: 8px 0; }
+
+  .body {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+  aside {
+    border-right: 1px solid var(--border);
+    padding: 16px 12px;
+    background: var(--surface-deep);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 16px;
+  }
+  .mark { display: block; flex: none; }
+  .store-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .nav-list {
+    display: grid;
+    gap: 4px;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .item .ti {
+    width: 16px;
+    font-size: 16px;
+    color: var(--muted);
+    flex: none;
+  }
+  .item.active {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: var(--highlight-top);
+  }
+  .item.active .ti {
+    color: var(--text);
+  }
+
+  .panel {
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    display: grid;
+    gap: 4px;
+    background: var(--bg);
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .stat-value {
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .stat-delta {
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .chart {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+    background: var(--bg);
+  }
+  .chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .chart-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .plot {
+    position: relative;
+  }
+  .grid-lines {
+    position: absolute;
+    inset: 0 0 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .grid-lines span {
+    border-top: 1px dashed var(--border);
+    width: 100%;
+  }
+  .bars {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bar-col {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+  .bar-track {
+    width: 100%;
+    height: 112px;
+    display: flex;
+    align-items: flex-end;
+  }
+  .bar {
+    width: 100%;
+    border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-bottom: 0;
+  }
+  .bar.today {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .day {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--muted);
+  }
+
+  .table {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1.4fr) 72px 72px 88px;
+    gap: 12px;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+  }
+  .row-head {
+    height: 36px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .row + .row:not(.row-head) {
+    border-top: 1px solid var(--border);
+  }
+  .col-total { text-align: right; }
+  .col-status { text-align: right; }
+  .status-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .status-text.live {
+    color: var(--text);
+  }
+
+  @media (max-width: 720px) {
+    .live { display: none; }
+    .body { grid-template-columns: 48px minmax(0, 1fr); }
+    aside { padding: 12px 8px; }
+    .brand-row { justify-content: center; padding: 0 0 12px; }
+    .store-name, .item span { display: none; }
+    .item { justify-content: center; padding: 0; }
+    .panel { padding: 16px; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stat:last-child { display: none; }
-    .who { display: none; }
-    .row { grid-template-columns: 1fr 1fr auto; }
+    .col-customer { display: none; }
+    .row { grid-template-columns: 64px 64px 1fr 76px; padding: 0 12px; }
   }
 </style>
