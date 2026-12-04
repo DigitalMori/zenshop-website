@@ -35,6 +35,8 @@
 
   --border: rgba(242, 240, 235, 0.09);
   --border-strong: rgba(242, 240, 235, 0.17);
+  --ring-stroke: rgba(242, 240, 235, 0.075);
+  --ring-accent: rgba(50, 198, 165, 0.16);
 
   --accent: var(--zen-accent);
   --accent-text: var(--zen-accent);
@@ -92,6 +94,8 @@
 
   --border: rgba(25, 26, 25, 0.09);
   --border-strong: rgba(25, 26, 25, 0.18);
+  --ring-stroke: rgba(25, 26, 25, 0.08);
+  --ring-accent: rgba(15, 118, 96, 0.16);
 
   --accent-text: #0f7660;
   --accent-text-hover: #0a5c4b;
@@ -136,6 +140,8 @@
 
     --border: rgba(25, 26, 25, 0.09);
     --border-strong: rgba(25, 26, 25, 0.18);
+    --ring-stroke: rgba(25, 26, 25, 0.08);
+    --ring-accent: rgba(15, 118, 96, 0.16);
 
     --accent-text: #0f7660;
     --accent-text-hover: #0a5c4b;
@@ -158,10 +164,10 @@
 html { scroll-behavior: smooth; }
 
 body {
+  position: relative;
   margin: 0;
   background-color: var(--bg);
   background-image: var(--mist-bg);
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -170,6 +176,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+main, footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Frosted Shoji glass surface with fallback for non-blur environments */

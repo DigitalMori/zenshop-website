@@ -17,7 +17,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && uvicorn app.main:app --reload --port 8000`;
 
 const notes = [
-  'Python 3.10 or later (3.11 or 3.12 recommended).',
+  'Python 3.14 or later.',
   'SQLite quick start runs with zero external services; switch to Docker Compose for MySQL.',
   'The schema is created on first start; create your administrator with python manage.py createsuperuser.',
   'Open http://localhost:8000 for the store and /docs for the OpenAPI reference.',
