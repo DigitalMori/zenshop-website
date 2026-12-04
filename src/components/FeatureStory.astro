@@ -16,7 +16,7 @@ import { url } from '../data/site';
     </header>
 
     <div class="explorer">
-      <div class="index" role="tablist" aria-label="Feature modules" aria-orientation="vertical">
+      <div class="index glass-card border-gradient" role="tablist" aria-label="Feature modules" aria-orientation="vertical">
         {featureGroups.map((g, i) => (
           <button
             type="button"
@@ -169,7 +169,8 @@ import { url } from '../data/site';
     padding: 4px 10px;
     border: 1px solid var(--border);
     border-radius: var(--radius-xs);
-    background: var(--bg);
+    background: var(--glass-inset-fill);
+    box-shadow: var(--highlight-top);
     color: var(--text-2);
     font-size: 13px;
     line-height: 20px;
@@ -197,8 +198,8 @@ import { url } from '../data/site';
     }
     :global(html.js) .index {
       display: grid;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
     }
     :global(html.js) .tab {
       display: flex;

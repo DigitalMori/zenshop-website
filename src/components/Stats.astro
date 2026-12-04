@@ -26,9 +26,9 @@ const stats: Stat[] = [
 
 <section class="stats" aria-label="Platform overview">
   <div class="container">
-    <dl>
-      {stats.map((s, i) => (
-        <div class="stat" data-reveal style={`--d:${i}`}>
+    <dl class="glass-panel border-gradient">
+      {stats.map((s) => (
+        <div class="stat">
           <dt class="mono">{s.value}{s.suffix}</dt>
           <dd>
             {s.href
@@ -47,16 +47,15 @@ const stats: Stat[] = [
     margin: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
   }
   .stat {
-    padding: 28px 24px 28px 0;
+    padding: 28px 24px;
     text-align: left;
   }
   .stat + .stat {
     border-left: 1px solid var(--border);
-    padding-left: 24px;
   }
   dt {
     font-size: 32px;
@@ -86,9 +85,8 @@ const stats: Stat[] = [
   }
   @media (max-width: 720px) {
     dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat { padding: 20px 16px 20px 0; }
-    .stat + .stat { padding-left: 16px; }
-    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat { padding: 20px 16px; }
+    .stat:nth-child(3) { border-left: 0; }
     .stat:nth-child(n + 3) { border-top: 1px solid var(--border); }
   }
 </style>

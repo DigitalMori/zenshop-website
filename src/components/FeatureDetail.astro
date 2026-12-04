@@ -17,8 +17,8 @@ const { group } = Astro.props;
     </div>
   </header>
   <dl>
-    {group.items.map((item, i) => (
-      <div class="item" data-reveal style={`--d:${i % 3}`}>
+    {group.items.map((item) => (
+      <div class="item glass-card border-gradient">
         <dt>{item.title}</dt>
         <dd class="secondary">{item.text}</dd>
       </div>
@@ -67,13 +67,11 @@ const { group } = Astro.props;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   }
   .item {
-    background: var(--surface);
-    border: 1px solid var(--border);
     border-radius: var(--radius-card);
     padding: 20px;
-    transition: border-color var(--dur-fast) var(--ease);
+    transition: transform var(--dur-fast) var(--ease);
   }
-  .item:hover { border-color: var(--border-strong); }
+  .item:hover { transform: translateY(-1px); }
   dt {
     font-size: 15px;
     font-weight: 500;

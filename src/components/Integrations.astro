@@ -1,5 +1,5 @@
 ---
-/** Categorized Shoji grid of core integrations and optional ZenShop Workshop plugins. */
+/** Categorized frosted glass cards of core integrations and optional ZenShop Workshop plugins. */
 import Section from './Section.astro';
 import { integrations, integrationCategories } from '../data/integrations';
 import { site } from '../data/site';
@@ -12,13 +12,12 @@ const groups = integrationCategories.map((category) => ({
 
 <Section
   id="integrations"
-  eyebrow="Integrations"
   title="Works with the tools you already use"
   intro="Core support for payments, translation, databases and reverse proxies, extended with optional plugins."
 >
   <div class="groups">
     {groups.map((g) => (
-      <div class="group">
+      <div class="group glass-card border-gradient">
         <h3 class="cat mono">{g.category}</h3>
         <ul>
           {g.items.map((item) => (
@@ -44,13 +43,17 @@ const groups = integrationCategories.map((category) => ({
   .groups {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 16px;
   }
   @media (min-width: 640px) {
-    .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   }
   @media (min-width: 1000px) {
-    .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  }
+  .group {
+    padding: 20px;
+    border-radius: var(--radius-card);
   }
   .cat {
     font-size: 12px;
@@ -58,7 +61,7 @@ const groups = integrationCategories.map((category) => ({
     line-height: 16px;
     color: var(--muted);
     margin: 0 0 12px;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--border);
   }
   ul {
@@ -72,7 +75,7 @@ const groups = integrationCategories.map((category) => ({
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    height: 44px;
+    height: 40px;
     font-size: 14px;
     color: var(--text);
   }
@@ -101,7 +104,7 @@ const groups = integrationCategories.map((category) => ({
     flex: none;
   }
   .note {
-    margin: 32px 0 0;
+    margin: 28px 0 0;
     font-size: 14px;
   }
 </style>

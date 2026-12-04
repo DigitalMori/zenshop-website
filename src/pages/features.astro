@@ -17,7 +17,7 @@ const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
     </header>
 
     <div class="layout">
-      <nav class="toc" aria-label="Feature areas">
+      <nav class="toc glass-card" aria-label="Feature areas">
         <ul>
           {featureGroups.map((g, i) => (
             <li>
@@ -51,7 +51,6 @@ const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
     top: 64px;
     z-index: 5;
     margin: 0 -24px;
-    background: var(--bg);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
@@ -108,9 +107,9 @@ const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
     .toc {
       top: 96px;
       margin: 40px 0 0;
-      background: none;
-      border: 0;
-      border-left: 1px solid var(--border);
+      padding: 8px 0;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border);
     }
     .toc ul {
       flex-direction: column;
