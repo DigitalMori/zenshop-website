@@ -5,7 +5,7 @@ import { site } from '../data/site';
 const steps = [
   { icon: 'cloud-download', title: 'Check', text: 'A signed release appears on GitHub; ZenShop verifies its Ed25519 signature and refuses downgrades.' },
   { icon: 'database-export', title: 'Prepare', text: 'The database is backed up and migrated using the new release’s own code.' },
-  { icon: 'switch-horizontal', title: 'Switch', live: true, text: 'The new version starts on the idle blue/green port and takes traffic only once it is ready.' },
+  { icon: 'switch-horizontal', title: 'Switch', text: 'The new version starts on the idle blue/green port and takes traffic only once it is ready.' },
   { icon: 'arrow-back-up', title: 'Roll back', text: 'If anything fails, traffic goes back to the old version automatically.' },
 ];
 ---
@@ -17,12 +17,9 @@ const steps = [
 >
   <ol class="steps">
     {steps.map((s, i) => (
-      <li class:list={['glass-card border-gradient', { live: s.live }]}>
+      <li class="glass-card border-gradient">
         <div class="top">
-          <span class="num mono">
-            {s.live && <span class="status-dot" aria-hidden="true"></span>}
-            Step {i + 1}
-          </span>
+          <span class="num mono">Step {i + 1}</span>
           <i class={`ti ti-${s.icon}`} aria-hidden="true"></i>
         </div>
         <h3>{s.title}</h3>
@@ -67,15 +64,9 @@ const steps = [
     color: var(--muted);
   }
   .num {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-size: 12px;
     line-height: 16px;
     color: var(--muted);
-  }
-  li.live .num {
-    color: var(--text);
   }
   h3 { margin: 0 0 8px; }
   p { margin: 0; font-size: 14px; line-height: 22px; }
