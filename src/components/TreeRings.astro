@@ -1,143 +1,272 @@
 ---
 /**
- * Natural geometric Zen concentric-arc SVG backdrop:
- * Minimal thick strokes (8–22px) with rounded caps, subtle elliptical proportion,
- * and soft directional gradients—balancing geometric clarity with organic calm.
+ * Japanese Zen Garden SVG backdrop:
+ * 1. Top-right: Natural tree cross-section (nenrin) with balanced organic growth rings.
+ * 2. Mid-left: Bonsai tree in a shallow tray with karesansui raked-sand ripples.
+ * 3. Bottom-right: Shishi-odoshi bamboo fountain with gentle fill-and-tip cycle
+ *    (static when prefers-reduced-motion: reduce).
  */
 
-interface ArcRing {
-  rx: number;
-  ry: number;
-  width: number;
-  accent?: boolean;
-  dash?: string;
-  rotate?: number;
-  opacity?: number;
+function buildOrganicRing(
+  cx: number,
+  cy: number,
+  baseR: number,
+  seed: number,
+  ringIndex: number,
+  steps = 72,
+): string {
+  const pts: Array<[number, number]> = [];
+  const wobbleScale = Math.min(1, baseR / 220);
+  const p1 = seed * 1.7 + ringIndex * 0.1;
+  const p2 = seed * 3.1 - ringIndex * 0.07;
+  const p3 = seed * 5.2 + ringIndex * 0.12;
+
+  const driftX = Math.cos(seed) * ringIndex * 1.1;
+  const driftY = Math.sin(seed * 1.3) * ringIndex * 0.8;
+
+  for (let i = 0; i < steps; i++) {
+    const t = (i / steps) * Math.PI * 2;
+    const harmonic =
+      Math.sin(t * 2 + p1) * 0.036 +
+      Math.sin(t * 3 + p2) * 0.022 +
+      Math.cos(t * 5 + p3) * 0.011;
+    const r = baseR * (1 + harmonic * wobbleScale);
+    pts.push([
+      Number((cx + driftX + Math.cos(t) * r).toFixed(1)),
+      Number((cy + driftY + Math.sin(t) * r).toFixed(1)),
+    ]);
+  }
+
+  let d = '';
+  for (let i = 0; i < steps; i++) {
+    const curr = pts[i];
+    const next = pts[(i + 1) % steps];
+    const midX = ((curr[0] + next[0]) / 2).toFixed(1);
+    const midY = ((curr[1] + next[1]) / 2).toFixed(1);
+    if (i === 0) {
+      const prev = pts[steps - 1];
+      const startX = ((prev[0] + curr[0]) / 2).toFixed(1);
+      const startY = ((prev[1] + curr[1]) / 2).toFixed(1);
+      d = `M ${startX} ${startY} Q ${curr[0]} ${curr[1]} ${midX} ${midY}`;
+    } else {
+      d += ` Q ${curr[0]} ${curr[1]} ${midX} ${midY}`;
+    }
+  }
+  return `${d} Z`;
 }
 
-interface Cluster {
-  id: string;
-  cls: string;
-  tilt: number;
-  rings: ArcRing[];
-}
-
-const clusters: Cluster[] = [
-  {
-    id: 'geo-1',
-    cls: 'cluster-top',
-    tilt: -14,
-    rings: [
-      { rx: 74, ry: 70, width: 8, opacity: 0.78 },
-      { rx: 132, ry: 124, width: 16, accent: true, dash: '520 310', rotate: -30, opacity: 0.68 },
-      { rx: 198, ry: 188, width: 10, dash: '880 340', rotate: 40, opacity: 0.6 },
-      { rx: 270, ry: 254, width: 22, dash: '1020 660', rotate: 18, opacity: 0.44 },
-      { rx: 344, ry: 326, width: 12, opacity: 0.36 },
-    ],
-  },
-  {
-    id: 'geo-2',
-    cls: 'cluster-mid',
-    tilt: 11,
-    rings: [
-      { rx: 86, ry: 81, width: 12, dash: '380 150', rotate: 20, opacity: 0.72 },
-      { rx: 156, ry: 147, width: 20, dash: '640 340', rotate: 110, opacity: 0.48 },
-      { rx: 228, ry: 215, width: 12, accent: true, dash: '800 620', rotate: -50, opacity: 0.64 },
-      { rx: 306, ry: 290, width: 18, dash: '1260 640', rotate: 15, opacity: 0.38 },
-    ],
-  },
-  {
-    id: 'geo-3',
-    cls: 'cluster-bottom',
-    tilt: -9,
-    rings: [
-      { rx: 78, ry: 74, width: 10, accent: true, dash: '320 170', rotate: 45, opacity: 0.65 },
-      { rx: 148, ry: 140, width: 18, dash: '620 300', rotate: -20, opacity: 0.52 },
-      { rx: 222, ry: 210, width: 10, opacity: 0.5 },
-      { rx: 298, ry: 282, width: 22, dash: '1100 760', rotate: -12, opacity: 0.38 },
-    ],
-  },
-];
+const trunkRadii = [22, 42, 64, 88, 114, 142, 170, 200, 232, 264, 298, 334];
+const trunkRings = trunkRadii.map((r, i) => ({
+  d: buildOrganicRing(400, 400, r, 1.4, i),
+  width: i % 3 === 0 ? 1.8 : 1.15,
+  tone: i === 4 || i === 9 ? 'accent' : i % 4 === 2 ? 'warm' : 'base',
+  opacity: Number((0.92 - (i / trunkRadii.length) * 0.35).toFixed(2)),
+}));
+const trunkBark = buildOrganicRing(400, 400, 352, 1.5, 13, 84);
 ---
 
-<div class="geo-layer" aria-hidden="true">
-  {clusters.map((c) => (
-    <svg class={`cluster ${c.cls}`} viewBox="0 0 800 800" fill="none">
-      <defs>
-        <linearGradient id={`stroke-${c.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="var(--ring-stroke)" stop-opacity="1" />
-          <stop offset="55%" stop-color="var(--ring-stroke)" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="var(--ring-stroke)" stop-opacity="0.18" />
-        </linearGradient>
-        <linearGradient id={`accent-${c.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="var(--ring-accent)" stop-opacity="1" />
-          <stop offset="65%" stop-color="var(--ring-accent)" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="var(--ring-accent)" stop-opacity="0.12" />
-        </linearGradient>
-        <radialGradient id={`soft-${c.id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="var(--ring-heart-core)" />
-          <stop offset="55%" stop-color="var(--ring-heart-mid)" />
-          <stop offset="100%" stop-color="transparent" />
-        </radialGradient>
-      </defs>
+<div class="zen-garden-layer" aria-hidden="true">
+  <!-- 1. Natural Tree Cross-Section (Nenrin) — Top Right -->
+  <svg class="motif motif-trunk" viewBox="0 0 800 800" fill="none">
+    <defs>
+      <radialGradient id="trunk-heart" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--ring-heart-core)" />
+        <stop offset="50%" stop-color="var(--ring-heart-mid)" />
+        <stop offset="100%" stop-color="transparent" />
+      </radialGradient>
+    </defs>
+    <circle cx="400" cy="400" r="350" fill="url(#trunk-heart)" />
+    <circle cx="400" cy="400" r="3" class="fill-accent" />
+    {trunkRings.map((ring) => (
+      <path
+        d={ring.d}
+        class:list={['line', `tone-${ring.tone}`]}
+        stroke-width={ring.width}
+        style={`opacity:${ring.opacity}`}
+      />
+    ))}
+    <path d={trunkBark} class="line tone-warm" stroke-width="2.4" opacity="0.5" />
+  </svg>
 
-      <circle cx="400" cy="400" r="350" fill={`url(#soft-${c.id})`} />
+  <!-- 2. Bonsai & Karesansui Raked Sand — Mid Left -->
+  <svg class="motif motif-bonsai" viewBox="0 0 640 640" fill="none">
+    <defs>
+      <radialGradient id="bonsai-glow" cx="50%" cy="46%" r="48%">
+        <stop offset="0%" stop-color="var(--ring-heart-core)" />
+        <stop offset="60%" stop-color="var(--ring-heart-mid)" />
+        <stop offset="100%" stop-color="transparent" />
+      </radialGradient>
+    </defs>
+    <circle cx="320" cy="300" r="280" fill="url(#bonsai-glow)" />
 
-      <g transform={`rotate(${c.tilt} 400 400)`}>
-        {c.rings.map((ring) => (
-          <ellipse
-            cx="400"
-            cy="400"
-            rx={ring.rx}
-            ry={ring.ry}
-            class="ring"
-            stroke={ring.accent ? `url(#accent-${c.id})` : `url(#stroke-${c.id})`}
-            stroke-width={ring.width}
-            stroke-dasharray={ring.dash}
-            transform={ring.rotate ? `rotate(${ring.rotate} 400 400)` : undefined}
-            style={ring.opacity ? `opacity:${ring.opacity}` : undefined}
-          />
-        ))}
-      </g>
-    </svg>
-  ))}
+    <!-- Karesansui raked sand ripples -->
+    <path d="M 60 520 Q 190 492 320 518 T 580 512" class="line tone-base" stroke-width="1.4" opacity="0.55" />
+    <path d="M 40 546 Q 180 518 320 544 T 600 538" class="line tone-base" stroke-width="1.2" opacity="0.4" />
+    <path d="M 80 572 Q 200 548 320 570 T 560 564" class="line tone-base" stroke-width="1" opacity="0.28" />
+
+    <!-- Shallow ceramic bonsai tray (bon) -->
+    <path d="M 190 472 L 450 472 L 434 502 Q 430 508 422 508 L 218 508 Q 210 508 206 502 Z" class="line tone-warm" stroke-width="2" />
+    <line x1="210" y1="484" x2="430" y2="484" class="line tone-warm" stroke-width="1" opacity="0.55" />
+    <!-- Tray feet -->
+    <path d="M 228 508 L 224 518 M 412 508 L 416 518" class="line tone-warm" stroke-width="2.2" />
+
+    <!-- Sculptural twisted bonsai trunk & primary branches -->
+    <path
+      d="M 318 472 C 314 432 276 410 278 370 C 280 332 344 316 346 276 C 348 242 308 220 296 196"
+      class="line tone-warm"
+      stroke-width="6"
+    />
+    <path
+      d="M 308 472 C 304 436 268 414 270 370 C 272 328 334 312 336 276"
+      class="line tone-base"
+      stroke-width="1.6"
+      opacity="0.65"
+    />
+    <!-- Left sweeping branch -->
+    <path d="M 282 368 C 242 356 206 346 168 332" class="line tone-warm" stroke-width="3.6" />
+    <!-- Right lower branch -->
+    <path d="M 332 308 C 378 296 420 286 458 272" class="line tone-warm" stroke-width="3.4" />
+    <!-- Upper left branch -->
+    <path d="M 336 254 C 296 238 258 228 222 216" class="line tone-warm" stroke-width="2.8" />
+    <!-- Crown branch -->
+    <path d="M 304 206 C 336 186 372 178 408 172" class="line tone-warm" stroke-width="2.4" />
+
+    <!-- Layered cloud-like foliage pads -->
+    <path d="M 104 334 C 102 306 138 288 172 292 C 194 274 238 282 246 306 C 266 312 264 342 234 346 L 128 346 C 110 346 104 342 104 334 Z" class="line tone-accent foliage" stroke-width="1.8" />
+    <path d="M 382 278 C 384 250 422 234 458 240 C 484 226 524 238 526 264 C 542 272 534 294 504 294 L 404 294 C 388 294 380 286 382 278 Z" class="line tone-accent foliage" stroke-width="1.8" />
+    <path d="M 152 216 C 154 190 192 174 226 182 C 250 166 288 176 294 200 C 310 206 304 228 276 228 L 176 228 C 158 228 150 222 152 216 Z" class="line tone-accent foliage" stroke-width="1.6" />
+    <path d="M 272 168 C 276 136 322 118 362 128 C 392 112 442 126 446 156 C 464 166 454 188 424 188 L 298 188 C 278 188 270 178 272 168 Z" class="line tone-accent foliage" stroke-width="1.8" />
+  </svg>
+
+  <!-- 3. Shishi-odoshi Bamboo Fountain — Bottom Right -->
+  <svg class="motif motif-shishi" viewBox="0 0 640 640" fill="none">
+    <defs>
+      <radialGradient id="shishi-glow" cx="50%" cy="54%" r="48%">
+        <stop offset="0%" stop-color="var(--ring-heart-core)" />
+        <stop offset="55%" stop-color="var(--ring-heart-mid)" />
+        <stop offset="100%" stop-color="transparent" />
+      </radialGradient>
+    </defs>
+    <circle cx="320" cy="340" r="270" fill="url(#shishi-glow)" />
+
+    <!-- Upper water feed bamboo spout (kakehi) -->
+    <g class="spout">
+      <path d="M 420 144 L 590 112 L 594 134 L 424 166 Z" class="line tone-warm" stroke-width="2" />
+      <line x1="482" y1="132" x2="486" y2="154" class="line tone-warm" stroke-width="1.8" />
+      <line x1="544" y1="120" x2="548" y2="142" class="line tone-warm" stroke-width="1.8" />
+      <!-- Support post for spout -->
+      <line x1="528" y1="146" x2="528" y2="452" class="line tone-warm" stroke-width="2.4" opacity="0.7" />
+      <line x1="522" y1="248" x2="534" y2="248" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
+      <line x1="522" y1="354" x2="534" y2="354" class="line tone-warm" stroke-width="1.6" opacity="0.7" />
+    </g>
+
+    <!-- Gentle water stream pouring from upper spout into rocker -->
+    <path d="M 422 158 Q 408 214 398 266" class="line tone-accent water-stream" stroke-width="2.2" stroke-dasharray="6 6" />
+
+    <!-- Animated tilting bamboo rocker (shishi-odoshi) pivoting at (310, 326) -->
+    <g class="rocker">
+      <!-- Angled bamboo tube with open beveled mouth on the left -->
+      <path d="M 164 294 L 444 336 L 440 364 L 154 320 Z" class="line tone-warm" stroke-width="2.4" />
+      <!-- Bamboo nodes -->
+      <line x1="248" y1="307" x2="244" y2="334" class="line tone-warm" stroke-width="2" />
+      <line x1="356" y1="323" x2="352" y2="350" class="line tone-warm" stroke-width="2" />
+      <!-- Water splash droplet at mouth when tipping -->
+      <path d="M 152 326 Q 134 374 142 424" class="line tone-accent spill" stroke-width="2" stroke-dasharray="5 7" />
+    </g>
+
+    <!-- Twin vertical bamboo pivot posts & cross-pin -->
+    <path d="M 294 314 L 294 456 M 326 314 L 326 456" class="line tone-warm" stroke-width="2.6" />
+    <circle cx="310" cy="332" r="5" class="line tone-accent" stroke-width="2" />
+
+    <!-- Rest stone (knocking stone under the tail) -->
+    <path d="M 412 454 C 414 432 454 426 472 442 C 482 450 480 462 466 464 L 424 464 C 414 464 410 460 412 454 Z" class="line tone-base" stroke-width="1.8" />
+
+    <!-- Stone water basin (tsukubai) & concentric ripples -->
+    <ellipse cx="164" cy="466" rx="92" ry="26" class="line tone-base" stroke-width="2" />
+    <path d="M 72 466 C 72 512 108 538 164 538 C 220 538 256 512 256 466" class="line tone-base" stroke-width="2" />
+    <ellipse cx="164" cy="466" rx="58" ry="15" class="line tone-accent ripple" stroke-width="1.4" />
+    <ellipse cx="164" cy="466" rx="28" ry="7" class="line tone-accent ripple ripple-2" stroke-width="1.2" />
+  </svg>
 </div>
 
 <style>
-  .geo-layer {
+  .zen-garden-layer {
     position: absolute;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
     z-index: 0;
   }
-  .cluster {
+  .motif {
     position: absolute;
     height: auto;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 46%, transparent 84%);
-    mask-image: radial-gradient(circle at 50% 50%, #000 46%, transparent 84%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 86%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 50%, transparent 86%);
   }
-  .cluster-top {
-    top: -140px;
-    right: -120px;
-    width: clamp(540px, 54vw, 900px);
+  .motif-trunk {
+    top: -120px;
+    right: -110px;
+    width: clamp(500px, 52vw, 880px);
   }
-  .cluster-mid {
-    top: 38%;
-    left: -190px;
-    width: clamp(500px, 48vw, 800px);
+  .motif-bonsai {
+    top: 36%;
+    left: -120px;
+    width: clamp(420px, 44vw, 720px);
   }
-  .cluster-bottom {
-    bottom: -150px;
-    right: -130px;
-    width: clamp(460px, 44vw, 760px);
+  .motif-shishi {
+    bottom: -60px;
+    right: -80px;
+    width: clamp(420px, 44vw, 720px);
   }
-  .ring {
+
+  .line {
     stroke-linecap: round;
+    stroke-linejoin: round;
   }
+  .tone-base { stroke: var(--ring-stroke); }
+  .tone-warm { stroke: var(--ring-warm); }
+  .tone-accent { stroke: var(--ring-accent); }
+  .fill-accent { fill: var(--ring-accent); opacity: 0.85; }
+  .foliage { fill: var(--ring-heart-core); }
+
+  /* Serene Shishi-odoshi bamboo rocker cycle (fills slowly, tips down to empty, returns) */
+  .rocker {
+    transform-origin: 310px 332px;
+    animation: shishi-tip 9s cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
+  }
+  .spill {
+    animation: shishi-spill 9s ease-in-out infinite;
+  }
+  .ripple {
+    transform-origin: 164px 466px;
+    animation: shishi-ripple 9s ease-out infinite;
+  }
+  .ripple-2 {
+    animation-delay: 0.35s;
+  }
+
+  @keyframes shishi-tip {
+    0%, 58% { transform: rotate(10deg); }
+    72%, 82% { transform: rotate(-18deg); }
+    92%, 100% { transform: rotate(10deg); }
+  }
+  @keyframes shishi-spill {
+    0%, 66% { opacity: 0; }
+    74%, 83% { opacity: 0.85; }
+    92%, 100% { opacity: 0; }
+  }
+  @keyframes shishi-ripple {
+    0%, 70% { opacity: 0.25; transform: scale(0.82); }
+    84% { opacity: 0.85; transform: scale(1.06); }
+    100% { opacity: 0.25; transform: scale(1.12); }
+  }
+
   @media (max-width: 640px) {
-    .cluster-top { top: -100px; right: -140px; width: 440px; }
-    .cluster-mid { left: -180px; width: 400px; }
-    .cluster-bottom { bottom: -120px; right: -140px; width: 380px; }
+    .motif-trunk { top: -90px; right: -140px; width: 420px; }
+    .motif-bonsai { left: -140px; width: 380px; }
+    .motif-shishi { bottom: -40px; right: -120px; width: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rocker, .spill, .ripple { animation: none !important; }
   }
 </style>
